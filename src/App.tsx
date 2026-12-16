@@ -84,7 +84,7 @@ export default function App() {
             ))}
           </select>
         </label>
-        <button type="button" onClick={next}>
+        <button type="button" className="primary" onClick={next}>
           {current ? 'Altra domanda' : 'Inizia'}
         </button>
       </div>
@@ -120,15 +120,15 @@ export default function App() {
           </ul>
 
           {answered && (
-            <div className="feedback">
-              <p>
-                <strong>{wrong ? 'Sbagliato.' : 'Corretto!'}</strong>
+            <div className="feedback" role="status">
+              <p className={wrong ? 'verdict ko' : 'verdict ok'}>
+                {wrong ? 'Sbagliato.' : 'Corretto!'}
               </p>
               {wrong && (
                 <>
-                  <p>{current.explanation}</p>
+                  <p className="explanation">{current.explanation}</p>
                   <h3>Approfondisci</h3>
-                  <ul>
+                  <ul className="sources">
                     {current.sources.map((url) => (
                       <li key={url}>
                         <a href={url} target="_blank" rel="noopener noreferrer">
@@ -139,7 +139,7 @@ export default function App() {
                   </ul>
                 </>
               )}
-              <button type="button" onClick={next}>
+              <button type="button" className="primary" onClick={next}>
                 Domanda successiva
               </button>
             </div>

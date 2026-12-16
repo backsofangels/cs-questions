@@ -10,7 +10,21 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
+*.tsbuildinfo
+.vercel
+
+# Env e impostazioni locali (mai committare)
+.env
+.env.*
+!.env.example
 *.local
+.claude/settings.local.json
+
+# Impeccable: solo i file runtime, PRODUCT.md e config condivisa restano tracciati
+.impeccable/config.local.json
+.impeccable/shots/
+.impeccable/hook.*.json
 
 # Editor directories and files
 .vscode/*
