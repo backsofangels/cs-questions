@@ -5,6 +5,7 @@ export type Topic =
   | 'sistemi-operativi'
   | 'sicurezza'
   | 'system-design'
+  | 'devops'
 
 export type Level = 1 | 2 | 3
 

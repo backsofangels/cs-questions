@@ -7,6 +7,7 @@ import networking from './data/networking.json'
 import sistemi from './data/sistemi-operativi.json'
 import sicurezza from './data/sicurezza.json'
 import systemDesign from './data/system-design.json'
+import devops from './data/devops.json'
 
 const mk = (id: string, topic: Question['topic'], level: Question['level']): Question => ({
   id,
@@ -64,7 +65,7 @@ describe('shuffleOptions', () => {
 })
 
 describe('dati delle domande', () => {
-  const data = [...algoritmi, ...database, ...networking, ...sistemi, ...sicurezza, ...systemDesign] as Question[]
+  const data = [...algoritmi, ...database, ...networking, ...sistemi, ...sicurezza, ...systemDesign, ...devops] as Question[]
 
   it('ogni combinazione argomento/livello ha almeno 10 domande', () => {
     const topics = new Set(data.map((q) => q.topic))

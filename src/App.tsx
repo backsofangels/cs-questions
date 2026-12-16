@@ -14,6 +14,7 @@ const TOPICS: Record<Topic, string> = {
   'sistemi-operativi': 'Sistemi operativi',
   sicurezza: 'Sicurezza',
   'system-design': 'System design',
+  devops: 'DevOps e cloud',
 }
 
 const LEVELS: Record<Level, string> = {
