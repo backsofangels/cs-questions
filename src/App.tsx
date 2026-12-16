@@ -28,7 +28,6 @@ export default function App() {
   const [level, setLevel] = useState<Level>(1)
   const [current, setCurrent] = useState<Question | undefined>()
   const [selected, setSelected] = useState<number | null>(null)
-  const [score, setScore] = useState({ ok: 0, total: 0 })
   const [seen, setSeen] = useState<string[]>([])
 
   function next() {
@@ -55,10 +54,6 @@ export default function App() {
   function answer(i: number) {
     if (!current || selected !== null) return
     setSelected(i)
-    setScore((s) => ({
-      ok: s.ok + (i === current.answer ? 1 : 0),
-      total: s.total + 1,
-    }))
   }
 
   const answered = selected !== null
@@ -154,10 +149,6 @@ export default function App() {
           )}
         </section>
       )}
-
-      <p className="score">
-        Punteggio: {score.ok} / {score.total}
-      </p>
     </main>
   )
 }
