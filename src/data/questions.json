@@ -1,0 +1,487 @@
+[
+  {
+    "id": "alg-1-1",
+    "topic": "algoritmi",
+    "level": 1,
+    "question": "Qual è la complessità della ricerca binaria su un array ordinato?",
+    "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+    "answer": 1,
+    "explanation": "Ad ogni passo la ricerca binaria dimezza lo spazio di ricerca, quindi servono circa log₂ n confronti.",
+    "sources": ["https://en.wikipedia.org/wiki/Binary_search_algorithm"]
+  },
+  {
+    "id": "alg-1-2",
+    "topic": "algoritmi",
+    "level": 1,
+    "question": "Quale struttura dati segue la politica LIFO (last in, first out)?",
+    "options": ["Coda (queue)", "Pila (stack)", "Lista concatenata", "Heap"],
+    "answer": 1,
+    "explanation": "Nello stack l'ultimo elemento inserito è il primo ad essere rimosso (push e pop sulla stessa estremità).",
+    "sources": ["https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"]
+  },
+  {
+    "id": "alg-2-1",
+    "topic": "algoritmi",
+    "level": 2,
+    "question": "Qual è la complessità media di una ricerca in una hash table con una buona funzione di hash?",
+    "options": ["O(1) in media (ammortizzato)", "O(log n)", "O(n)", "O(n²)"],
+    "answer": 0,
+    "explanation": "Con un fattore di carico limitato e una buona funzione di hash, le collisioni sono poche e la ricerca è in media costante. Nel caso peggiore può degenerare a O(n).",
+    "sources": ["https://en.wikipedia.org/wiki/Hash_table"]
+  },
+  {
+    "id": "alg-2-2",
+    "topic": "algoritmi",
+    "level": 2,
+    "question": "Quale algoritmo di ordinamento è stabile e ha complessità O(n log n) nel caso peggiore?",
+    "options": ["Quicksort", "Heapsort", "Mergesort", "Selection sort"],
+    "answer": 2,
+    "explanation": "Il mergesort è stabile (mantiene l'ordine relativo degli elementi uguali) e garantisce O(n log n) anche nel caso peggiore. Quicksort e heapsort non sono stabili in forma standard.",
+    "sources": ["https://en.wikipedia.org/wiki/Merge_sort"]
+  },
+  {
+    "id": "alg-3-1",
+    "topic": "algoritmi",
+    "level": 3,
+    "question": "Qual è la complessità di Dijkstra con heap binario su un grafo con V vertici ed E archi?",
+    "options": ["O(V²)", "O((V + E) log V)", "O(E³)", "O(V log E)"],
+    "answer": 1,
+    "explanation": "Con heap binario ogni estrazione e ogni aggiornamento costano O(log V), e vengono eseguiti O(V + E) volte.",
+    "sources": ["https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"]
+  },
+  {
+    "id": "alg-3-2",
+    "topic": "algoritmi",
+    "level": 3,
+    "question": "Quale tra questi problemi si risolve tipicamente con la programmazione dinamica?",
+    "options": [
+      "Ordinamento di un array",
+      "Visita in profondità di un grafo",
+      "Longest common subsequence",
+      "Ricerca binaria"
+    ],
+    "answer": 2,
+    "explanation": "La LCS ha sottoproblemi sovrapposti e sottostruttura ottima, quindi si risolve con DP in O(n·m) invece che con forza bruta esponenziale.",
+    "sources": ["https://en.wikipedia.org/wiki/Dynamic_programming"]
+  },
+  {
+    "id": "db-1-1",
+    "topic": "database",
+    "level": 1,
+    "question": "Cosa significa la A in ACID?",
+    "options": ["Availability", "Atomicity", "Asynchronicity", "Authentication"],
+    "answer": 1,
+    "explanation": "ACID è l'acronimo di Atomicity, Consistency, Isolation, Durability. Atomicità: una transazione viene eseguita tutta o per niente.",
+    "sources": ["https://en.wikipedia.org/wiki/ACID"]
+  },
+  {
+    "id": "db-1-2",
+    "topic": "database",
+    "level": 1,
+    "question": "Quale clausola SQL filtra i gruppi dopo un GROUP BY?",
+    "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"],
+    "answer": 1,
+    "explanation": "WHERE filtra le righe prima dell'aggregazione, HAVING filtra i gruppi dopo.",
+    "sources": ["https://www.postgresql.org/docs/current/tutorial-agg.html"]
+  },
+  {
+    "id": "db-2-1",
+    "topic": "database",
+    "level": 2,
+    "question": "Perché un indice B-tree accelera una query con WHERE colonna = valore?",
+    "options": [
+      "Riduce la dimensione della tabella",
+      "Evita il full table scan con una ricerca logaritmica",
+      "Rende le scritture più veloci",
+      "Elimina la necessità delle transazioni"
+    ],
+    "answer": 1,
+    "explanation": "Il B-tree è un albero bilanciato ordinato: la ricerca di una chiave costa O(log n) invece di scandire tutte le righe. Il prezzo è un costo extra in scrittura.",
+    "sources": ["https://www.postgresql.org/docs/current/indexes-types.html"]
+  },
+  {
+    "id": "db-2-2",
+    "topic": "database",
+    "level": 2,
+    "question": "Quale forma normale elimina le dipendenze transitive?",
+    "options": ["1NF", "2NF", "3NF", "Nessuna"],
+    "answer": 2,
+    "explanation": "La 3NF richiede che gli attributi non chiave dipendano solo dalla chiave, non da altri attributi non chiave.",
+    "sources": ["https://en.wikipedia.org/wiki/Third_normal_form"]
+  },
+  {
+    "id": "db-3-1",
+    "topic": "database",
+    "level": 3,
+    "question": "Cosa fa SELECT ... FOR UPDATE in PostgreSQL?",
+    "options": [
+      "Crea un indice sulla tabella",
+      "Blocca le righe lette fino alla fine della transazione",
+      "Copia la tabella in una snapshot",
+      "Disabilita i trigger"
+    ],
+    "answer": 1,
+    "explanation": "Le righe selezionate vengono bloccate per scrittura (row-level lock) fino a commit o rollback, utile per evitare lost update.",
+    "sources": ["https://www.postgresql.org/docs/current/explicit-locking.html"]
+  },
+  {
+    "id": "db-3-2",
+    "topic": "database",
+    "level": 3,
+    "question": "Cosa permette MVCC in PostgreSQL?",
+    "options": [
+      "Le letture bloccano le scritture",
+      "Le letture non bloccano le scritture grazie alle versioni delle righe",
+      "Le scritture sono serializzate globalmente",
+      "Le letture vedono sempre dati non committati"
+    ],
+    "answer": 1,
+    "explanation": "Con MVCC ogni transazione legge uno snapshot coerente: letture e scritture concorrenti non si bloccano a vicenda.",
+    "sources": ["https://www.postgresql.org/docs/current/mvcc-intro.html"]
+  },
+  {
+    "id": "net-1-1",
+    "topic": "networking",
+    "level": 1,
+    "question": "Qual è la porta standard di HTTPS?",
+    "options": ["80", "443", "22", "25"],
+    "answer": 1,
+    "explanation": "HTTP usa la 80, HTTPS la 443, SSH la 22, SMTP la 25.",
+    "sources": ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"]
+  },
+  {
+    "id": "net-1-2",
+    "topic": "networking",
+    "level": 1,
+    "question": "Cosa fa il DNS?",
+    "options": [
+      "Traduce un nome di dominio in un indirizzo IP",
+      "Cifra il traffico tra client e server",
+      "Assegna la porta a un servizio",
+      "Mappa gli indirizzi MAC"
+    ],
+    "answer": 0,
+    "explanation": "Il Domain Name System risolve i nomi (es. example.com) in indirizzi IP.",
+    "sources": ["https://developer.mozilla.org/en-US/docs/Glossary/DNS"]
+  },
+  {
+    "id": "net-2-1",
+    "topic": "networking",
+    "level": 2,
+    "question": "Qual è la differenza principale tra TCP e UDP?",
+    "options": [
+      "TCP non garantisce l'ordine dei pacchetti",
+      "UDP garantisce la consegna",
+      "TCP è orientato alla connessione e affidabile",
+      "UDP usa il three-way handshake"
+    ],
+    "answer": 2,
+    "explanation": "TCP stabilisce una connessione e garantisce consegna ordinata e senza duplicati. UDP è senza connessione e senza garanzie, quindi più leggero.",
+    "sources": ["https://www.rfc-editor.org/rfc/rfc793"]
+  },
+  {
+    "id": "net-2-2",
+    "topic": "networking",
+    "level": 2,
+    "question": "Quale codice HTTP indica che una risorsa è stata creata con successo?",
+    "options": ["200", "201", "204", "301"],
+    "answer": 1,
+    "explanation": "201 Created indica la creazione di una risorsa, di solito con header Location. 200 è OK generico, 204 è successo senza body.",
+    "sources": ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201"]
+  },
+  {
+    "id": "net-3-1",
+    "topic": "networking",
+    "level": 3,
+    "question": "Cosa fa il three-way handshake TCP?",
+    "options": [
+      "Cifra i dati",
+      "Sincronizza i numeri di sequenza con SYN, SYN-ACK, ACK",
+      "Negozia la cipher suite",
+      "Risolve il nome DNS"
+    ],
+    "answer": 1,
+    "explanation": "Client e server si scambiano SYN, SYN-ACK e ACK per inizializzare la connessione e sincronizzare i numeri di sequenza.",
+    "sources": ["https://www.rfc-editor.org/rfc/rfc793"]
+  },
+  {
+    "id": "net-3-2",
+    "topic": "networking",
+    "level": 3,
+    "question": "In TLS 1.3, quanti round trip servono tipicamente per l'handshake completo?",
+    "options": ["0", "1", "2", "3"],
+    "answer": 1,
+    "explanation": "TLS 1.3 completa l'handshake in 1-RTT (0-RTT solo con early data, con i suoi rischi di replay). TLS 1.2 ne richiedeva 2.",
+    "sources": ["https://www.rfc-editor.org/rfc/rfc8446"]
+  },
+  {
+    "id": "so-1-1",
+    "topic": "sistemi-operativi",
+    "level": 1,
+    "question": "Qual è la differenza principale tra processo e thread?",
+    "options": [
+      "Il thread ha uno spazio di indirizzi separato dal processo",
+      "Un processo può contenere più thread che condividono lo spazio di indirizzi",
+      "Non ci sono differenze",
+      "Il thread è sempre un processo figlio"
+    ],
+    "answer": 1,
+    "explanation": "I thread dello stesso processo condividono memoria e risorse; ogni processo ha il proprio spazio di indirizzi.",
+    "sources": ["https://pages.cs.wisc.edu/~remzi/OSTEP/"]
+  },
+  {
+    "id": "so-1-2",
+    "topic": "sistemi-operativi",
+    "level": 1,
+    "question": "Cosa è un deadlock?",
+    "options": [
+      "Un processo termina con errore",
+      "Due o più processi si attendono reciprocamente senza fine",
+      "Un processo consuma troppa CPU",
+      "Una pagina non è in memoria"
+    ],
+    "answer": 1,
+    "explanation": "Il deadlock richiede mutua esclusione, hold and wait, no preemption e attesa circolare.",
+    "sources": ["https://en.wikipedia.org/wiki/Deadlock"]
+  },
+  {
+    "id": "so-2-1",
+    "topic": "sistemi-operativi",
+    "level": 2,
+    "question": "Cosa fa la system call fork() su Linux?",
+    "options": [
+      "Termina il processo corrente",
+      "Crea un nuovo processo duplicando quello chiamante",
+      "Carica un nuovo eseguibile",
+      "Crea un nuovo thread nello stesso processo"
+    ],
+    "answer": 1,
+    "explanation": "fork() crea un processo figlio (copy-on-write) che parte dallo stesso punto del padre. Per eseguire un altro programma si usa exec.",
+    "sources": ["https://man7.org/linux/man-pages/man2/fork.2.html"]
+  },
+  {
+    "id": "so-2-2",
+    "topic": "sistemi-operativi",
+    "level": 2,
+    "question": "Cos'è la memoria virtuale?",
+    "options": [
+      "Una RAM fisica più grande",
+      "Un'astrazione che mappa indirizzi virtuali su fisici tramite paging",
+      "La cache della CPU",
+      "Solo il file di swap"
+    ],
+    "answer": 1,
+    "explanation": "Ogni processo vede uno spazio di indirizzi proprio; la MMU traduce gli indirizzi virtuali in fisici tramite tabelle di pagine.",
+    "sources": ["https://en.wikipedia.org/wiki/Virtual_memory"]
+  },
+  {
+    "id": "so-3-1",
+    "topic": "sistemi-operativi",
+    "level": 3,
+    "question": "Perché un context switch ha un costo non trascurabile?",
+    "options": [
+      "Ricarica di registri e invalidazione di TLB e cache",
+      "Scrittura obbligatoria su disco",
+      "Riavvio del kernel",
+      "Non ha alcun costo"
+    ],
+    "answer": 0,
+    "explanation": "Il cambio di contesto salva e ripristina lo stato della CPU e, cambiando spazio di indirizzi, può invalidare TLB e cache.",
+    "sources": ["https://en.wikipedia.org/wiki/Context_switch"]
+  },
+  {
+    "id": "so-3-2",
+    "topic": "sistemi-operativi",
+    "level": 3,
+    "question": "Su un'architettura a memory ordering debole, cosa serve per garantire la visibilità dei dati tra thread?",
+    "options": [
+      "Solo sleep",
+      "Operazioni atomiche o barriere di memoria con l'ordering corretto",
+      "Aumentare la priorità del thread",
+      "Disabilitare la cache"
+    ],
+    "answer": 1,
+    "explanation": "Senza sincronizzazione esplicita la CPU e il compilatore possono riordinare le letture e le scritture. Atomics con memory order appropriato risolvono il problema.",
+    "sources": ["https://en.cppreference.com/w/cpp/atomic/memory_order"]
+  },
+  {
+    "id": "sic-1-1",
+    "topic": "sicurezza",
+    "level": 1,
+    "question": "Perché non si devono salvare le password in chiaro?",
+    "options": [
+      "Occupano troppo spazio",
+      "Chiunque acceda al database le legge direttamente",
+      "Rallentano il login",
+      "Non sono cifrabili"
+    ],
+    "answer": 1,
+    "explanation": "Una fuga del database rivela tutte le password. Si salva solo un hash lento con salt.",
+    "sources": ["https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"]
+  },
+  {
+    "id": "sic-1-2",
+    "topic": "sicurezza",
+    "level": 1,
+    "question": "Cosa significa XSS?",
+    "options": [
+      "Cross-Site Scripting",
+      "Cross-Server Synchronization",
+      "Extended Secure Socket",
+      "Cross-Stack Signing"
+    ],
+    "answer": 0,
+    "explanation": "Cross-Site Scripting: l'attaccante inietta script eseguiti nel browser della vittima.",
+    "sources": ["https://owasp.org/www-community/attacks/xss/"]
+  },
+  {
+    "id": "sic-2-1",
+    "topic": "sicurezza",
+    "level": 2,
+    "question": "Come si previene la SQL injection?",
+    "options": [
+      "Concatenando l'input nella stringa della query",
+      "Usando query parametrizzate o prepared statement",
+      "Disabilitando HTTPS",
+      "Usando MD5 sull'input"
+    ],
+    "answer": 1,
+    "explanation": "Con i parametri il driver separa codice SQL e dati, quindi l'input non può alterare la query.",
+    "sources": ["https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"]
+  },
+  {
+    "id": "sic-2-2",
+    "topic": "sicurezza",
+    "level": 2,
+    "question": "Un JWT firmato con HS256 cosa garantisce?",
+    "options": [
+      "La cifratura del payload",
+      "Integrità e autenticità, non riservatezza del contenuto",
+      "L'anonimato dell'utente",
+      "La revoca immediata del token"
+    ],
+    "answer": 1,
+    "explanation": "La firma verifica che il token non sia stato alterato, ma il payload è solo codificato in base64url e leggibile da chiunque.",
+    "sources": ["https://www.rfc-editor.org/rfc/rfc7519"]
+  },
+  {
+    "id": "sic-3-1",
+    "topic": "sicurezza",
+    "level": 3,
+    "question": "Perché per le password si usano bcrypt o argon2 invece di SHA-256?",
+    "options": [
+      "Sono più veloci",
+      "Sono progettati per essere lenti e con salt, per resistere al brute force",
+      "Sono reversibili",
+      "Non richiedono salt"
+    ],
+    "answer": 1,
+    "explanation": "Funzioni come bcrypt e argon2 hanno costo configurabile (anche di memoria) e salt integrato, mentre SHA-256 è troppo veloce per la GPU cracking.",
+    "sources": ["https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"]
+  },
+  {
+    "id": "sic-3-2",
+    "topic": "sicurezza",
+    "level": 3,
+    "question": "Per una SPA senza backend, quale flusso OAuth 2.0 è raccomandato?",
+    "options": [
+      "Implicit flow (deprecato)",
+      "Authorization code con PKCE",
+      "Password grant",
+      "Client credentials"
+    ],
+    "answer": 1,
+    "explanation": "PKCE protegge il code exchange anche senza client secret, che in una SPA sarebbe esposto nel browser.",
+    "sources": ["https://www.rfc-editor.org/rfc/rfc7636"]
+  },
+  {
+    "id": "sd-1-1",
+    "topic": "system-design",
+    "level": 1,
+    "question": "Qual è lo scopo di una cache?",
+    "options": [
+      "Persistere i dati in modo permanente",
+      "Conservare copie veloci dei dati per ridurre latenza e carico",
+      "Sostituire il database",
+      "Cifrare le richieste"
+    ],
+    "answer": 1,
+    "explanation": "La cache tiene in memoria veloce i dati letti spesso. Va gestita con attenzione all'invalidazione.",
+    "sources": ["https://en.wikipedia.org/wiki/Cache_(computing)"]
+  },
+  {
+    "id": "sd-1-2",
+    "topic": "system-design",
+    "level": 1,
+    "question": "A cosa serve un load balancer?",
+    "options": [
+      "A distribuire le richieste tra più istanze",
+      "A compilare il codice",
+      "A gestire le migrazioni del database",
+      "A generare certificati TLS"
+    ],
+    "answer": 0,
+    "explanation": "Il load balancer distribuisce il traffico tra le repliche di un servizio, aumentando scalabilità e disponibilità.",
+    "sources": ["https://en.wikipedia.org/wiki/Load_balancing_(computing)"]
+  },
+  {
+    "id": "sd-2-1",
+    "topic": "system-design",
+    "level": 2,
+    "question": "Cosa garantisce una message queue (es. RabbitMQ, Kafka) rispetto a una chiamata sincrona?",
+    "options": [
+      "Disaccoppiamento e buffering asincrono",
+      "Consistenza forte immediata",
+      "Nessuna latenza",
+      "Ordinamento globale di tutti i messaggi in ogni caso"
+    ],
+    "answer": 0,
+    "explanation": "Produttore e consumatore non devono essere attivi nello stesso momento e il carico viene assorbito dalla coda.",
+    "sources": ["https://en.wikipedia.org/wiki/Message_queue"]
+  },
+  {
+    "id": "sd-2-2",
+    "topic": "system-design",
+    "level": 2,
+    "question": "Cosa significa rate limiting?",
+    "options": [
+      "Limitare il numero di richieste in un intervallo di tempo",
+      "Limitare la quantità di RAM usata",
+      "Ridurre la dimensione dei log",
+      "Limitare il numero di thread"
+    ],
+    "answer": 0,
+    "explanation": "Il rate limiting protegge il servizio da abusi e sovraccarichi, rifiutando o ritardando le richieste oltre una soglia.",
+    "sources": ["https://en.wikipedia.org/wiki/Rate_limiting"]
+  },
+  {
+    "id": "sd-3-1",
+    "topic": "system-design",
+    "level": 3,
+    "question": "Nel teorema CAP, in presenza di una partizione di rete, un sistema deve scegliere tra:",
+    "options": [
+      "Latenza e throughput",
+      "Consistenza e disponibilità",
+      "Sicurezza e performance",
+      "Scalabilità e costo"
+    ],
+    "answer": 1,
+    "explanation": "Durante una partizione un sistema può restare consistente rifiutando alcune richieste, oppure rimanere disponibile rispondendo con dati potenzialmente non aggiornati.",
+    "sources": ["https://en.wikipedia.org/wiki/CAP_theorem"]
+  },
+  {
+    "id": "sd-3-2",
+    "topic": "system-design",
+    "level": 3,
+    "question": "Cosa significa consistenza eventuale?",
+    "options": [
+      "Le repliche convergono allo stesso valore, senza nuove scritture, dopo un tempo finito",
+      "Ogni lettura vede sempre l'ultima scrittura",
+      "Le transazioni sono atomiche",
+      "Non esistono repliche"
+    ],
+    "answer": 0,
+    "explanation": "Nel modello eventuale le letture possono essere temporaneamente stale, ma le repliche finiscono per convergere.",
+    "sources": ["https://en.wikipedia.org/wiki/Eventual_consistency"]
+  }
+]
