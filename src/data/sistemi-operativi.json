@@ -1,0 +1,128 @@
+[
+  {
+    "id": "so-1-1",
+    "topic": "sistemi-operativi",
+    "level": 1,
+    "question": "Qual è la differenza principale tra processo e thread?",
+    "options": [
+      "Il thread ha uno spazio di indirizzi separato dal processo",
+      "Un processo può contenere più thread che condividono lo spazio di indirizzi",
+      "Non ci sono differenze",
+      "Il thread è sempre un processo figlio"
+    ],
+    "answer": 1,
+    "explanation": "I thread dello stesso processo condividono memoria e risorse; ogni processo ha il proprio spazio di indirizzi.",
+    "sources": [
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    ]
+  },
+  {
+    "id": "so-1-2",
+    "topic": "sistemi-operativi",
+    "level": 1,
+    "question": "Cosa è un deadlock?",
+    "options": [
+      "Un processo termina con errore",
+      "Due o più processi si attendono reciprocamente senza fine",
+      "Un processo consuma troppa CPU",
+      "Una pagina non è in memoria"
+    ],
+    "answer": 1,
+    "explanation": "Il deadlock richiede mutua esclusione, hold and wait, no preemption e attesa circolare.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Deadlock"
+    ]
+  },
+  {
+    "id": "so-2-1",
+    "topic": "sistemi-operativi",
+    "level": 2,
+    "question": "Cosa fa la system call fork() su Linux?",
+    "options": [
+      "Termina il processo corrente",
+      "Crea un nuovo processo duplicando quello chiamante",
+      "Carica un nuovo eseguibile",
+      "Crea un nuovo thread nello stesso processo"
+    ],
+    "answer": 1,
+    "explanation": "fork() crea un processo figlio (copy-on-write) che parte dallo stesso punto del padre. Per eseguire un altro programma si usa exec.",
+    "sources": [
+      "https://man7.org/linux/man-pages/man2/fork.2.html"
+    ]
+  },
+  {
+    "id": "so-2-2",
+    "topic": "sistemi-operativi",
+    "level": 2,
+    "question": "Cos'è la memoria virtuale?",
+    "options": [
+      "Una RAM fisica più grande",
+      "Un'astrazione che mappa indirizzi virtuali su fisici tramite paging",
+      "La cache della CPU",
+      "Solo il file di swap"
+    ],
+    "answer": 1,
+    "explanation": "Ogni processo vede uno spazio di indirizzi proprio; la MMU traduce gli indirizzi virtuali in fisici tramite tabelle di pagine.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Virtual_memory"
+    ]
+  },
+  {
+    "id": "so-3-1",
+    "topic": "sistemi-operativi",
+    "level": 3,
+    "question": "Perché un context switch ha un costo non trascurabile?",
+    "options": [
+      "Ricarica di registri e invalidazione di TLB e cache",
+      "Scrittura obbligatoria su disco",
+      "Riavvio del kernel",
+      "Non ha alcun costo"
+    ],
+    "answer": 0,
+    "explanation": "Il cambio di contesto salva e ripristina lo stato della CPU e, cambiando spazio di indirizzi, può invalidare TLB e cache.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Context_switch"
+    ]
+  },
+  {
+    "id": "so-3-2",
+    "topic": "sistemi-operativi",
+    "level": 3,
+    "question": "Su un'architettura a memory ordering debole, cosa serve per garantire la visibilità dei dati tra thread?",
+    "options": [
+      "Solo sleep",
+      "Operazioni atomiche o barriere di memoria con l'ordering corretto",
+      "Aumentare la priorità del thread",
+      "Disabilitare la cache"
+    ],
+    "answer": 1,
+    "explanation": "Senza sincronizzazione esplicita la CPU e il compilatore possono riordinare le letture e le scritture. Atomics con memory order appropriato risolvono il problema.",
+    "sources": [
+      "https://en.cppreference.com/w/cpp/atomic/memory_order"
+    ]
+  },
+  {"id":"so-1-3","topic":"sistemi-operativi","level":1,"question":"Cos'è il kernel?","options":["Il nucleo del sistema operativo che gestisce risorse e hardware","Un'applicazione grafica","Un compilatore","Un driver"],"answer":0,"explanation":"Il kernel gira in modalità privilegiata e media l'accesso di programmi a CPU, memoria e periferiche.","sources":["https://en.wikipedia.org/wiki/Kernel_(operating_system)"]},
+  {"id":"so-1-4","topic":"sistemi-operativi","level":1,"question":"Cos'è un file system?","options":["Un metodo per organizzare i dati su memoria persistente","Un tipo di RAM","Un processo","Un protocollo di rete"],"answer":0,"explanation":"Il file system definisce come file e directory sono memorizzati e ritrovati sul disco.","sources":["https://en.wikipedia.org/wiki/File_system"]},
+  {"id":"so-1-5","topic":"sistemi-operativi","level":1,"question":"Cosa decide lo scheduler?","options":["Quale processo esegue sulla CPU","Dove creare i file","Come cifrare la RAM","Come gestire la rete"],"answer":0,"explanation":"Lo scheduler assegna la CPU ai thread o processi pronti, secondo una politica (round robin, priorità, ecc.).","sources":["https://en.wikipedia.org/wiki/Scheduling_(computing)"]},
+  {"id":"so-1-6","topic":"sistemi-operativi","level":1,"question":"Cos'è la RAM?","options":["Memoria volatile ad accesso casuale","Memoria permanente","Un disco rigido","Una cache della rete"],"answer":0,"explanation":"La RAM perde il contenuto allo spegnimento e permette accesso diretto a qualsiasi indirizzo.","sources":["https://en.wikipedia.org/wiki/Random-access_memory"]},
+  {"id":"so-1-7","topic":"sistemi-operativi","level":1,"question":"Cos'è un processo zombie su Unix?","options":["Un processo terminato il cui stato non è ancora letto dal padre","Un processo in loop infinito","Un processo senza memoria","Un demone di sistema"],"answer":0,"explanation":"Lo zombie resta nella tabella dei processi finché il padre non chiama wait().","sources":["https://en.wikipedia.org/wiki/Zombie_process"]},
+  {"id":"so-1-8","topic":"sistemi-operativi","level":1,"question":"Cos'è un driver?","options":["Un software che gestisce un dispositivo hardware","Un tipo di processo","Un protocollo di rete","Un editor di testo"],"answer":0,"explanation":"Il driver traduce le richieste del kernel nei comandi specifici di un dispositivo.","sources":["https://en.wikipedia.org/wiki/Device_driver"]},
+  {"id":"so-1-9","topic":"sistemi-operativi","level":1,"question":"Cosa significa multitasking?","options":["L'esecuzione apparentemente simultanea di più processi","Usare più computer insieme","Eseguire un solo processo per volta","Compilare più file in parallelo"],"answer":0,"explanation":"Su una CPU il multitasking alterna i processi rapidamente; su più core può essere reale parallelismo.","sources":["https://en.wikipedia.org/wiki/Computer_multitasking"]},
+  {"id":"so-1-10","topic":"sistemi-operativi","level":1,"question":"Cos'è un socket?","options":["Un endpoint di comunicazione di rete per un processo","Un tipo di disco","Un processo figlio","Un file di log"],"answer":0,"explanation":"Un socket è identificato da indirizzo IP, porta e protocollo, ed è l'interfaccia di rete dei programmi.","sources":["https://en.wikipedia.org/wiki/Network_socket"]},
+  {"id":"so-2-3","topic":"sistemi-operativi","level":2,"question":"Cos'è un semaforo?","options":["Una primitiva di sincronizzazione basata su un contatore","Un tipo di file","Un protocollo di rete","Un driver"],"answer":0,"explanation":"Wait decrementa il contatore se positivo, altrimenti attende; signal lo incrementa e risveglia un thread.","sources":["https://en.wikipedia.org/wiki/Semaphore_(programming)"]},
+  {"id":"so-2-4","topic":"sistemi-operativi","level":2,"question":"Cos'è la paginazione?","options":["Dividere la memoria in blocchi di dimensione fissa","Stampare i documenti","Compattare i file","Cifrare i processi"],"answer":0,"explanation":"La memoria virtuale viene divisa in pagine, mappate su frame fisici dalla tabella delle pagine.","sources":["https://en.wikipedia.org/wiki/Paging"]},
+  {"id":"so-2-5","topic":"sistemi-operativi","level":2,"question":"Cos'è un page fault?","options":["Un accesso a una pagina non presente in RAM","Un errore di sintassi","Un crash del disco","Un deadlock"],"answer":0,"explanation":"Il kernel carica la pagina dal disco o, se non è valida, termina il processo con un segnale.","sources":["https://en.wikipedia.org/wiki/Page_fault"]},
+  {"id":"so-2-6","topic":"sistemi-operativi","level":2,"question":"Cos'è un inode in Unix?","options":["La struttura che descrive un file: metadati e blocchi di dati","Un processo","Un socket","Un thread"],"answer":0,"explanation":"Il nome del file sta nella directory, mentre l'inode contiene permessi, dimensione e puntatori ai blocchi.","sources":["https://en.wikipedia.org/wiki/Inode"]},
+  {"id":"so-2-7","topic":"sistemi-operativi","level":2,"question":"Cos'è una system call?","options":["L'interfaccia con cui un programma chiede servizi al kernel","Un comando interattivo della shell","Un tipo di thread","Un file binario"],"answer":0,"explanation":"Read, write e fork sono system call: il passaggio in modalità kernel avviene tramite un'istruzione dedicata.","sources":["https://en.wikipedia.org/wiki/System_call"]},
+  {"id":"so-2-8","topic":"sistemi-operativi","level":2,"question":"Cosa fa il comando kill su Unix?","options":["Invia un segnale a un processo","Cancella un file","Compila un programma","Riavvia il sistema"],"answer":0,"explanation":"kill invia un segnale; di default SIGTERM chiede la terminazione, SIGKILL la impone.","sources":["https://man7.org/linux/man-pages/man1/kill.1.html"]},
+  {"id":"so-2-9","topic":"sistemi-operativi","level":2,"question":"Cos'è il copy-on-write?","options":["Copiare i dati solo quando vengono modificati","Scrivere su disco a ogni modifica","Cifrare i file","Duplicare il kernel"],"answer":0,"explanation":"Dopo fork() padre e figlio condividono le pagine finché una delle due le modifica.","sources":["https://en.wikipedia.org/wiki/Copy-on-write"]},
+  {"id":"so-2-10","topic":"sistemi-operativi","level":2,"question":"Qual è la differenza tra thread kernel e thread utente?","options":["I thread kernel sono gestiti dal SO, quelli utente da una libreria","Sono identici","I thread utente sono sempre più veloci in ogni caso","I thread kernel non esistono"],"answer":0,"explanation":"I thread utente sono gestiti dalla libreria a livello applicativo; il kernel vede solo i thread kernel che li supportano.","sources":["https://en.wikipedia.org/wiki/Thread_(computing)"]},
+  {"id":"so-3-3","topic":"sistemi-operativi","level":3,"question":"Cos'è il thrashing?","options":["Uso eccessivo dello swap che rallenta drasticamente il sistema","Un tipo di scheduler","Un errore di rete","Una compressione dei dati"],"answer":0,"explanation":"Quando il working set non entra in RAM il sistema passa quasi tutto il tempo a caricare pagine.","sources":["https://en.wikipedia.org/wiki/Thrashing_(computer_science)"]},
+  {"id":"so-3-4","topic":"sistemi-operativi","level":3,"question":"Cos'è una struttura dati lock-free?","options":["Una struttura che garantisce progresso anche se un thread si ferma","Una struttura senza memoria","Una struttura valida solo con un thread","Una struttura protetta da password"],"answer":0,"explanation":"Lock-free garantisce che qualche thread completi sempre un'operazione, anche se altri sono sospesi.","sources":["https://en.wikipedia.org/wiki/Non-blocking_algorithm"]},
+  {"id":"so-3-5","topic":"sistemi-operativi","level":3,"question":"Cos'è un interrupt?","options":["Un segnale hardware o software che sospende l'esecuzione per gestire un evento","Un tipo di file","Un errore di compilazione","Un'istruzione di salto"],"answer":0,"explanation":"Ad esempio la periferica segnala un evento e la CPU salta al gestore di interrupt.","sources":["https://en.wikipedia.org/wiki/Interrupt"]},
+  {"id":"so-3-6","topic":"sistemi-operativi","level":3,"question":"Cos'è la TLB?","options":["Una cache delle traduzioni tra indirizzi virtuali e fisici","Un disco","Un protocollo","Un thread"],"answer":0,"explanation":"La TLB evita di leggere la tabella delle pagine ad ogni accesso alla memoria.","sources":["https://en.wikipedia.org/wiki/Translation_lookaside_buffer"]},
+  {"id":"so-3-7","topic":"sistemi-operativi","level":3,"question":"Cos'è l'inversione di priorità?","options":["Un processo a bassa priorità blocca uno ad alta priorità che attende la sua risorsa","Uno scambio casuale di priorità","Un bug di compilazione","Un errore di memoria"],"answer":0,"explanation":"Si mitiga con priority inheritance: il processo a bassa priorità eredita temporaneamente la priorità più alta.","sources":["https://en.wikipedia.org/wiki/Priority_inversion"]},
+  {"id":"so-3-8","topic":"sistemi-operativi","level":3,"question":"Cos'è la memoria condivisa tra processi?","options":["Un'area di memoria mappata in più spazi di indirizzi","Un disco RAID","Un file temporaneo","Una cache HTTP"],"answer":0,"explanation":"Più processi leggono e scrivono la stessa area, quindi servono meccanismi di sincronizzazione.","sources":["https://en.wikipedia.org/wiki/Shared_memory"]},
+  {"id":"so-3-9","topic":"sistemi-operativi","level":3,"question":"Cos'è un livelock?","options":["Thread che cambiano stato continuamente senza progredire","Thread bloccati su una risorsa senza uscita","Un crash del kernel","Uno scheduler lento"],"answer":0,"explanation":"Diversamente dal deadlock i thread non sono fermi, ma si rispondono a vicenda senza completare il lavoro.","sources":["https://en.wikipedia.org/wiki/Deadlock"]},
+  {"id":"so-3-10","topic":"sistemi-operativi","level":3,"question":"Cos'è un hypervisor di tipo 1?","options":["Gira direttamente sull'hardware","Gira sopra un altro sistema operativo","È un antivirus","È un browser"],"answer":0,"explanation":"Un hypervisor bare-metal come quelli dei data center ospita le macchine virtuali senza un SO host.","sources":["https://en.wikipedia.org/wiki/Hypervisor"]}
+]

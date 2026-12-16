@@ -1,0 +1,128 @@
+[
+  {
+    "id": "net-1-1",
+    "topic": "networking",
+    "level": 1,
+    "question": "Qual è la porta standard di HTTPS?",
+    "options": [
+      "80",
+      "443",
+      "22",
+      "25"
+    ],
+    "answer": 1,
+    "explanation": "HTTP usa la 80, HTTPS la 443, SSH la 22, SMTP la 25.",
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    ]
+  },
+  {
+    "id": "net-1-2",
+    "topic": "networking",
+    "level": 1,
+    "question": "Cosa fa il DNS?",
+    "options": [
+      "Traduce un nome di dominio in un indirizzo IP",
+      "Cifra il traffico tra client e server",
+      "Assegna la porta a un servizio",
+      "Mappa gli indirizzi MAC"
+    ],
+    "answer": 0,
+    "explanation": "Il Domain Name System risolve i nomi (es. example.com) in indirizzi IP.",
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+    ]
+  },
+  {
+    "id": "net-2-1",
+    "topic": "networking",
+    "level": 2,
+    "question": "Qual è la differenza principale tra TCP e UDP?",
+    "options": [
+      "TCP non garantisce l'ordine dei pacchetti",
+      "UDP garantisce la consegna",
+      "TCP è orientato alla connessione e affidabile",
+      "UDP usa il three-way handshake"
+    ],
+    "answer": 2,
+    "explanation": "TCP stabilisce una connessione e garantisce consegna ordinata e senza duplicati. UDP è senza connessione e senza garanzie, quindi più leggero.",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc793"
+    ]
+  },
+  {
+    "id": "net-2-2",
+    "topic": "networking",
+    "level": 2,
+    "question": "Quale codice HTTP indica che una risorsa è stata creata con successo?",
+    "options": [
+      "200",
+      "201",
+      "204",
+      "301"
+    ],
+    "answer": 1,
+    "explanation": "201 Created indica la creazione di una risorsa, di solito con header Location. 200 è OK generico, 204 è successo senza body.",
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201"
+    ]
+  },
+  {
+    "id": "net-3-1",
+    "topic": "networking",
+    "level": 3,
+    "question": "Cosa fa il three-way handshake TCP?",
+    "options": [
+      "Cifra i dati",
+      "Sincronizza i numeri di sequenza con SYN, SYN-ACK, ACK",
+      "Negozia la cipher suite",
+      "Risolve il nome DNS"
+    ],
+    "answer": 1,
+    "explanation": "Client e server si scambiano SYN, SYN-ACK e ACK per inizializzare la connessione e sincronizzare i numeri di sequenza.",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc793"
+    ]
+  },
+  {
+    "id": "net-3-2",
+    "topic": "networking",
+    "level": 3,
+    "question": "In TLS 1.3, quanti round trip servono tipicamente per l'handshake completo?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "TLS 1.3 completa l'handshake in 1-RTT (0-RTT solo con early data, con i suoi rischi di replay). TLS 1.2 ne richiedeva 2.",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc8446"
+    ]
+  },
+  {"id":"net-1-3","topic":"networking","level":1,"question":"Quanti bit ha un indirizzo IPv4?","options":["32","64","128","16"],"answer":0,"explanation":"IPv4 usa indirizzi a 32 bit, scritti in notazione decimale puntata; IPv6 usa 128 bit.","sources":["https://en.wikipedia.org/wiki/IPv4"]},
+  {"id":"net-1-4","topic":"networking","level":1,"question":"Quale protocollo usa di default la porta 22?","options":["HTTP","SSH","SMTP","FTP"],"answer":1,"explanation":"SSH usa la porta 22 per accesso remoto cifrato.","sources":["https://en.wikipedia.org/wiki/Secure_Shell"]},
+  {"id":"net-1-5","topic":"networking","level":1,"question":"Cos'è la cache HTTP del browser?","options":["Una copia locale di risorse conservata per riusarla","Un proxy di cifratura","Un server DNS","Un firewall"],"answer":0,"explanation":"Gli header Cache-Control ed ETag decidono quando una risorsa locale può essere riutilizzata.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"]},
+  {"id":"net-1-6","topic":"networking","level":1,"question":"Cosa indica il codice HTTP 404?","options":["Risorsa non trovata","Errore interno del server","Accesso negato","Redirect permanente"],"answer":0,"explanation":"404 Not Found: il server non trova la risorsa richiesta.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"]},
+  {"id":"net-1-7","topic":"networking","level":1,"question":"Qual è il metodo HTTP tipico per leggere una risorsa?","options":["POST","GET","DELETE","PATCH"],"answer":1,"explanation":"GET richiede una risorsa senza modificare lo stato del server.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET"]},
+  {"id":"net-1-8","topic":"networking","level":1,"question":"Cos'è un URL?","options":["Un indirizzo di risorsa con schema, host e percorso","Un tipo di certificato","Un codice di stato","Un protocollo di trasporto"],"answer":0,"explanation":"Un URL combina schema, host, porta, percorso, query e frammento per identificare una risorsa.","sources":["https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_URL"]},
+  {"id":"net-1-9","topic":"networking","level":1,"question":"Cos'è un firewall?","options":["Un filtro che controlla il traffico secondo regole","Un tipo di DNS","Un server web","Un antivirus"],"answer":0,"explanation":"Un firewall consente o blocca il traffico in base a regole su indirizzi, porte e protocolli.","sources":["https://en.wikipedia.org/wiki/Firewall_(computing)"]},
+  {"id":"net-1-10","topic":"networking","level":1,"question":"Cosa indica l'header Content-Type?","options":["Il formato del body della risposta o della richiesta","La lingua del contenuto","La porta del server","Un cookie di sessione"],"answer":0,"explanation":"Content-Type dichiara il tipo MIME del body, ad esempio application/json.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type"]},
+  {"id":"net-2-3","topic":"networking","level":2,"question":"Cosa impedisce un cookie con flag HttpOnly?","options":["L'accesso dal JavaScript del browser","La cifratura del cookie","L'uso in HTTP non sicuro","La scadenza"],"answer":0,"explanation":"HttpOnly riduce il furto di sessione in caso di XSS, perché document.cookie non lo espone.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"]},
+  {"id":"net-2-4","topic":"networking","level":2,"question":"Cosa regola CORS?","options":["La cifratura delle richieste","Quali origini possono leggere le risposte cross-origin nel browser","La cache delle risorse","Il bilanciamento del carico"],"answer":1,"explanation":"CORS è un meccanismo del browser basato su header della risposta che concede o nega l'accesso cross-origin.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"]},
+  {"id":"net-2-5","topic":"networking","level":2,"question":"Cos'è il keep-alive HTTP?","options":["Il riuso della stessa connessione TCP per più richieste","Un ping ICMP","Un tipo di cookie","Un codice di errore"],"answer":0,"explanation":"Mantenere la connessione aperta evita un nuovo handshake TCP e TLS per ogni richiesta.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x"]},
+  {"id":"net-2-6","topic":"networking","level":2,"question":"Cos'è un reverse proxy?","options":["Un server che inoltra le richieste dei client ai server backend","Un client che naviga in modo anonimo","Un server DNS","Un firewall di rete"],"answer":0,"explanation":"Il reverse proxy è il punto d'ingresso davanti ai backend, e può fare TLS, cache e bilanciamento.","sources":["https://en.wikipedia.org/wiki/Reverse_proxy"]},
+  {"id":"net-2-7","topic":"networking","level":2,"question":"Cosa indica il codice HTTP 301?","options":["Redirect permanente","Richiesta non autorizzata","Errore interno","Contenuto modificato"],"answer":0,"explanation":"301 Moved Permanently: il client dovrebbe usare il nuovo URL indicato nell'header Location.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301"]},
+  {"id":"net-2-8","topic":"networking","level":2,"question":"Cosa introduce HTTP/2 rispetto a HTTP/1.1?","options":["Il multiplexing di più stream su una connessione","L'uso di UDP","L'assenza di TLS","L'assenza di header"],"answer":0,"explanation":"HTTP/2 manda più richieste in parallelo sulla stessa connessione, con header compressi.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Evolution_of_HTTP"]},
+  {"id":"net-2-9","topic":"networking","level":2,"question":"Cos'è il NAT?","options":["La traduzione di indirizzi IP tra reti","Un tipo di DNS","Un protocollo di cifratura","Un metodo HTTP"],"answer":0,"explanation":"Il NAT permette a molti host privati di condividere un indirizzo pubblico, traducendo gli indirizzi nei pacchetti.","sources":["https://en.wikipedia.org/wiki/Network_address_translation"]},
+  {"id":"net-2-10","topic":"networking","level":2,"question":"Cosa indica il TTL di un record DNS?","options":["Per quanto tempo il record può restare in cache","Il timeout del server","Il numero di porta","Il tipo di cifratura"],"answer":0,"explanation":"Il TTL dice ai resolver per quanti secondi possono riusare la risposta senza richiederla di nuovo.","sources":["https://en.wikipedia.org/wiki/Time_to_live"]},
+  {"id":"net-3-3","topic":"networking","level":3,"question":"Cos'è il BGP?","options":["Il protocollo di routing tra sistemi autonomi su Internet","Un protocollo di posta","Un protocollo di cifratura","Un protocollo DNS"],"answer":0,"explanation":"BGP scambia le rotte tra gli operatori di rete (AS) e decide il percorso dei pacchetti a livello globale.","sources":["https://en.wikipedia.org/wiki/Border_Gateway_Protocol"]},
+  {"id":"net-3-4","topic":"networking","level":3,"question":"Cosa fa il controllo di congestione di TCP?","options":["Evita che il mittente saturi la rete","Cifra il traffico","Garantisce l'ordine dei pacchetti UDP","Impone un limite di banda fisso"],"answer":0,"explanation":"TCP adatta la finestra di invio in base a perdite e ritardi, per non sovraccaricare i router.","sources":["https://www.rfc-editor.org/rfc/rfc5681"]},
+  {"id":"net-3-5","topic":"networking","level":3,"question":"Cosa lega un certificato X.509 usato in TLS?","options":["Una chiave pubblica a un'identità, firmata da una CA","La password dell'utente","Il numero di porta","Il DNS del dominio"],"answer":0,"explanation":"Il client verifica la catena di firme fino a una CA fidata e che il nome corrisponda al dominio.","sources":["https://www.rfc-editor.org/rfc/rfc5280"]},
+  {"id":"net-3-6","topic":"networking","level":3,"question":"Cos'è l'head-of-line blocking di HTTP/2 su TCP?","options":["La perdita di un pacchetto blocca tutti gli stream di quella connessione","Gli stream sono indipendenti anche su TCP","Il server non riceve gli header","Non c'è alcun ritardo"],"answer":0,"explanation":"TCP consegna in ordine: un pacchetto perso ferma tutti gli stream, problema che QUIC evita.","sources":["https://en.wikipedia.org/wiki/Head-of-line_blocking"]},
+  {"id":"net-3-7","topic":"networking","level":3,"question":"Cos'è QUIC?","options":["Un trasporto su UDP con cifratura integrata","Un protocollo di posta","Un server DNS","Un firewall"],"answer":0,"explanation":"QUIC è la base di HTTP/3: stream indipendenti e handshake cifrato su UDP.","sources":["https://www.rfc-editor.org/rfc/rfc9000"]},
+  {"id":"net-3-8","topic":"networking","level":3,"question":"A cosa serve ARP?","options":["A risolvere un indirizzo IP in un indirizzo MAC nella stessa LAN","A risolvere i nomi di dominio","A cifrare i pacchetti","A gestire i cookie"],"answer":0,"explanation":"Quando un host deve inviare a un IP locale, chiede in broadcast chi ha quell'IP e riceve il MAC.","sources":["https://www.rfc-editor.org/rfc/rfc826"]},
+  {"id":"net-3-9","topic":"networking","level":3,"question":"Qual è la differenza tra firewall stateful e stateless?","options":["Lo stateful traccia lo stato delle connessioni, lo stateless no","Lo stateless traccia le connessioni","Sono identici","Lo stateful lavora solo con UDP"],"answer":0,"explanation":"Lo stateful ricorda le connessioni aperte e ammette i pacchetti di risposta; lo stateless valuta ogni pacchetto da solo.","sources":["https://en.wikipedia.org/wiki/Stateful_firewall"]},
+  {"id":"net-3-10","topic":"networking","level":3,"question":"Cos'è il DNS over HTTPS (DoH)?","options":["La risoluzione DNS incapsulata in HTTPS","Un protocollo di routing","Un tipo di cache","Un firewall"],"answer":0,"explanation":"DoH porta le query DNS dentro una connessione HTTPS, impedendo di leggerle sul percorso.","sources":["https://www.rfc-editor.org/rfc/rfc8484"]}
+]

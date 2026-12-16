@@ -1,0 +1,128 @@
+[
+  {
+    "id": "alg-1-1",
+    "topic": "algoritmi",
+    "level": 1,
+    "question": "Qual è la complessità della ricerca binaria su un array ordinato?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "answer": 1,
+    "explanation": "Ad ogni passo la ricerca binaria dimezza lo spazio di ricerca, quindi servono circa log₂ n confronti.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Binary_search_algorithm"
+    ]
+  },
+  {
+    "id": "alg-1-2",
+    "topic": "algoritmi",
+    "level": 1,
+    "question": "Quale struttura dati segue la politica LIFO (last in, first out)?",
+    "options": [
+      "Coda (queue)",
+      "Pila (stack)",
+      "Lista concatenata",
+      "Heap"
+    ],
+    "answer": 1,
+    "explanation": "Nello stack l'ultimo elemento inserito è il primo ad essere rimosso (push e pop sulla stessa estremità).",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+    ]
+  },
+  {
+    "id": "alg-2-1",
+    "topic": "algoritmi",
+    "level": 2,
+    "question": "Qual è la complessità media di una ricerca in una hash table con una buona funzione di hash?",
+    "options": [
+      "O(1) in media (ammortizzato)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": 0,
+    "explanation": "Con un fattore di carico limitato e una buona funzione di hash, le collisioni sono poche e la ricerca è in media costante. Nel caso peggiore può degenerare a O(n).",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hash_table"
+    ]
+  },
+  {
+    "id": "alg-2-2",
+    "topic": "algoritmi",
+    "level": 2,
+    "question": "Quale algoritmo di ordinamento è stabile e ha complessità O(n log n) nel caso peggiore?",
+    "options": [
+      "Quicksort",
+      "Heapsort",
+      "Mergesort",
+      "Selection sort"
+    ],
+    "answer": 2,
+    "explanation": "Il mergesort è stabile (mantiene l'ordine relativo degli elementi uguali) e garantisce O(n log n) anche nel caso peggiore. Quicksort e heapsort non sono stabili in forma standard.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Merge_sort"
+    ]
+  },
+  {
+    "id": "alg-3-1",
+    "topic": "algoritmi",
+    "level": 3,
+    "question": "Qual è la complessità di Dijkstra con heap binario su un grafo con V vertici ed E archi?",
+    "options": [
+      "O(V²)",
+      "O((V + E) log V)",
+      "O(E³)",
+      "O(V log E)"
+    ],
+    "answer": 1,
+    "explanation": "Con heap binario ogni estrazione e ogni aggiornamento costano O(log V), e vengono eseguiti O(V + E) volte.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+    ]
+  },
+  {
+    "id": "alg-3-2",
+    "topic": "algoritmi",
+    "level": 3,
+    "question": "Quale tra questi problemi si risolve tipicamente con la programmazione dinamica?",
+    "options": [
+      "Ordinamento di un array",
+      "Visita in profondità di un grafo",
+      "Longest common subsequence",
+      "Ricerca binaria"
+    ],
+    "answer": 2,
+    "explanation": "La LCS ha sottoproblemi sovrapposti e sottostruttura ottima, quindi si risolve con DP in O(n·m) invece che con forza bruta esponenziale.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dynamic_programming"
+    ]
+  },
+  {"id":"alg-1-3","topic":"algoritmi","level":1,"question":"Qual è la complessità dell'accesso a un elemento di un array tramite indice?","options":["O(n)","O(1)","O(log n)","O(n²)"],"answer":1,"explanation":"Gli array sono contigui in memoria: l'indirizzo dell'elemento si calcola direttamente dall'indice.","sources":["https://en.wikipedia.org/wiki/Array_data_structure"]},
+  {"id":"alg-1-4","topic":"algoritmi","level":1,"question":"Quale struttura dati segue la politica FIFO (first in, first out)?","options":["Pila (stack)","Coda (queue)","Albero binario","Grafo"],"answer":1,"explanation":"In una coda il primo elemento inserito è il primo ad uscire, come in una fila alla cassa.","sources":["https://en.wikipedia.org/wiki/Queue_(abstract_data_type)"]},
+  {"id":"alg-1-5","topic":"algoritmi","level":1,"question":"Qual è la complessità nel caso peggiore del bubble sort?","options":["O(n)","O(n log n)","O(2ⁿ)","O(n²)"],"answer":3,"explanation":"Il bubble sort confronta e scambia coppie adiacenti in più passate: nel caso peggiore servono circa n² confronti.","sources":["https://en.wikipedia.org/wiki/Bubble_sort"]},
+  {"id":"alg-1-6","topic":"algoritmi","level":1,"question":"Cos'è la ricorsione?","options":["Un ciclo che non termina","Una funzione che richiama sé stessa su un sottoproblema più piccolo","Un tipo di array","Un errore di compilazione"],"answer":1,"explanation":"Una funzione ricorsiva risolve un problema richiamando sé stessa su istanze più piccole, fino a un caso base.","sources":["https://en.wikipedia.org/wiki/Recursion_(computer_science)"]},
+  {"id":"alg-1-7","topic":"algoritmi","level":1,"question":"In un albero binario di ricerca bilanciato, qual è l'altezza in funzione del numero n di nodi?","options":["O(n)","O(1)","O(log n)","O(n²)"],"answer":2,"explanation":"Con bilanciamento l'altezza cresce logaritmicamente, quindi anche ricerca e inserimento costano O(log n).","sources":["https://en.wikipedia.org/wiki/Binary_search_tree"]},
+  {"id":"alg-1-8","topic":"algoritmi","level":1,"question":"Quale operazione su una lista concatenata costa O(1) se hai il puntatore alla testa?","options":["Accesso per indice","Inserimento in testa","Ricerca di un valore","Ordinamento"],"answer":1,"explanation":"Inserire in testa richiede solo di cambiare alcuni puntatori; accedere per indice o cercare richiede di scorrere la lista.","sources":["https://en.wikipedia.org/wiki/Linked_list"]},
+  {"id":"alg-1-9","topic":"algoritmi","level":1,"question":"In un min-heap binario, dove si trova sempre il valore minimo?","options":["Nell'ultimo elemento inserito","Nella radice","Nella foglia più a sinistra","Nel nodo centrale dell'array"],"answer":0,"explanation":"La proprietà di heap garantisce che la radice sia il minimo; estrarlo costa O(log n).","sources":["https://en.wikipedia.org/wiki/Binary_heap"]},
+  {"id":"alg-1-10","topic":"algoritmi","level":1,"question":"Quale algoritmo di ordinamento confronta e scambia ripetutamente elementi adiacenti?","options":["Insertion sort","Radix sort","Bubble sort","Counting sort"],"answer":2,"explanation":"Il bubble sort fa risalire l'elemento più grande alla fine ad ogni passata, scambiando coppie adiacenti fuori ordine.","sources":["https://en.wikipedia.org/wiki/Bubble_sort"]},
+  {"id":"alg-2-3","topic":"algoritmi","level":2,"question":"Quale struttura dati usa una funzione di hash per mappare chiavi a posizioni?","options":["Albero AVL","Hash table","Heap","Stack"],"answer":1,"explanation":"La hash table calcola un indice dalla chiave con una funzione di hash, per accessi medi in tempo costante.","sources":["https://en.wikipedia.org/wiki/Hash_table"]},
+  {"id":"alg-2-4","topic":"algoritmi","level":2,"question":"Cos'è una visita BFS di un grafo?","options":["Una visita in profondità con stack","Una visita per livelli che usa una coda","Un ordinamento topologico","Una ricerca binaria"],"answer":1,"explanation":"BFS esplora prima tutti i vicini di un nodo, poi i loro vicini, usando una coda; trova i cammini minimi in numero di archi.","sources":["https://en.wikipedia.org/wiki/Breadth-first_search"]},
+  {"id":"alg-2-5","topic":"algoritmi","level":2,"question":"Qual è la complessità media del quicksort?","options":["O(n)","O(n²)","O(n log n)","O(log n)"],"answer":2,"explanation":"Con pivot ben scelti ogni livello di partizione costa O(n) e i livelli sono circa log n; nel caso peggiore però è O(n²).","sources":["https://en.wikipedia.org/wiki/Quicksort"]},
+  {"id":"alg-2-6","topic":"algoritmi","level":2,"question":"Cosa caratterizza un algoritmo greedy?","options":["Trova sempre la soluzione ottima per ogni problema","Fa a ogni passo una scelta localmente ottima, che non garantisce sempre l'ottimo globale","Ha sempre tempo lineare","Non ripete mai un calcolo"],"answer":1,"explanation":"Il greedy funziona quando il problema ha proprietà di scelta greedy e sottostruttura ottima; in generale no.","sources":["https://en.wikipedia.org/wiki/Greedy_algorithm"]},
+  {"id":"alg-2-7","topic":"algoritmi","level":2,"question":"Un grafo si dice DAG quando è:","options":["Non orientato e completo","Con cicli e pesi negativi","Orientato e senza cicli","Con solo archi pesati"],"answer":2,"explanation":"DAG sta per directed acyclic graph: grafo orientato senza cicli, su cui si può fare ordinamento topologico.","sources":["https://en.wikipedia.org/wiki/Directed_acyclic_graph"]},
+  {"id":"alg-2-8","topic":"algoritmi","level":2,"question":"Qual è il costo di costruire un heap da un array di n elementi con l'algoritmo di Floyd?","options":["O(n log n)","O(n²)","O(log n)","O(n)"],"answer":3,"explanation":"Il build-heap di Floyd sistema i nodi dal basso; la somma dei costi di sift-down risulta lineare.","sources":["https://en.wikipedia.org/wiki/Binary_heap"]},
+  {"id":"alg-2-9","topic":"algoritmi","level":2,"question":"In una hash table con chaining, cosa succede a una collisione?","options":["Il valore sovrascrive il precedente","Il nuovo elemento viene aggiunto a una lista nello stesso bucket","L'inserimento fallisce sempre","La tabella si ridimensiona sempre"],"answer":1,"explanation":"Con il chaining ogni bucket contiene una lista di elementi che hanno lo stesso hash.","sources":["https://en.wikipedia.org/wiki/Hash_table#Separate_chaining"]},
+  {"id":"alg-2-10","topic":"algoritmi","level":2,"question":"Quale struttura dati usa tipicamente l'algoritmo di Kruskal per il minimum spanning tree?","options":["Heap","Union-Find (disjoint set)","Stack","Trie"],"answer":1,"explanation":"Union-Find tiene traccia delle componenti connesse per evitare di creare cicli mentre si aggiungono archi.","sources":["https://en.wikipedia.org/wiki/Kruskal%27s_algorithm"]},
+  {"id":"alg-3-3","topic":"algoritmi","level":3,"question":"Qual è la complessità della programmazione dinamica per lo zaino 0/1 con n oggetti e capacità W?","options":["O(n + W)","O(n·W)","O(n!)","O(log W)"],"answer":1,"explanation":"La tabella DP ha n·W celle, ognuna calcolata in tempo costante.","sources":["https://en.wikipedia.org/wiki/Knapsack_problem"]},
+  {"id":"alg-3-4","topic":"algoritmi","level":3,"question":"Un problema è NP-completo quando:","options":["Si risolve in tempo polinomiale","È in NP e ogni problema in NP si riduce polinomialmente ad esso","Non ha soluzione","È sempre esponenziale per ogni input"],"answer":1,"explanation":"NP-completo significa essere in NP e NP-hard: rappresenta i problemi più difficili di NP.","sources":["https://en.wikipedia.org/wiki/NP-completeness"]},
+  {"id":"alg-3-5","topic":"algoritmi","level":3,"question":"Quale struttura dati è usata per la ricerca di prefissi nelle stringhe?","options":["Trie (albero di caratteri)","Heap","Lista ordinata","Tabella di hash doppia"],"answer":0,"explanation":"Un trie condivide i prefissi comuni nei nodi, quindi cercare un prefisso costa in funzione della sua lunghezza.","sources":["https://en.wikipedia.org/wiki/Trie"]},
+  {"id":"alg-3-6","topic":"algoritmi","level":3,"question":"Qual è la complessità di Floyd–Warshall con V vertici?","options":["O(V²)","O(V³)","O(V log V)","O(E log V)"],"answer":1,"explanation":"Tre cicli annidati sui vertici calcolano tutti i cammini minimi tra tutte le coppie.","sources":["https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm"]},
+  {"id":"alg-3-7","topic":"algoritmi","level":3,"question":"Perché la ricerca binaria richiede un array ordinato?","options":["Per usare meno memoria","Per poter scartare metà dello spazio di ricerca a ogni confronto","Per evitare overflow","Non la richiede"],"answer":1,"explanation":"Senza ordinamento il confronto con l'elemento centrale non dice in quale metà cercare.","sources":["https://en.wikipedia.org/wiki/Binary_search_algorithm"]},
+  {"id":"alg-3-8","topic":"algoritmi","level":3,"question":"Cos'è l'analisi ammortizzata?","options":["L'analisi del caso peggiore di una singola operazione","Il costo medio per operazione su una sequenza, anche se alcune operazioni sono costose","L'analisi dell'uso di memoria","Un tipo di ordinamento"],"answer":1,"explanation":"Ad esempio l'inserimento in un array dinamico costa O(1) ammortizzato, anche se il resize occasionale costa O(n).","sources":["https://en.wikipedia.org/wiki/Amortized_analysis"]},
+  {"id":"alg-3-9","topic":"algoritmi","level":3,"question":"Cosa rileva l'algoritmo di Bellman-Ford?","options":["Cicli di peso negativo raggiungibili dalla sorgente","Solo cammini minimi con pesi positivi","Cicli hamiltoniani","Componenti connesse"],"answer":0,"explanation":"Dopo V-1 rilassamenti, un ulteriore rilassamento che migliora ancora una distanza indica un ciclo negativo.","sources":["https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm"]},
+  {"id":"alg-3-10","topic":"algoritmi","level":3,"question":"Qual è la complessità di Tarjan o Kosaraju per le componenti fortemente connesse?","options":["O(V²)","O(V + E)","O(E log V)","O(V·E)"],"answer":1,"explanation":"Entrambi visitano ogni vertice e ogni arco una volta.","sources":["https://en.wikipedia.org/wiki/Strongly_connected_component"]}
+]

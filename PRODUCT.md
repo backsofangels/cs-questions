@@ -31,13 +31,13 @@ Uso breve e ripetuto, da browser, sia su desktop sia su smartphone. Nessun ambie
 - Argomenti: algoritmi, database, networking, sistemi operativi, sicurezza, system design.
 - Livelli: Junior (1), Intermedio (2), Senior (3).
 - Domanda random tra quelle di argomento e livello, con esclusione dell'ultima vista quando possibile.
-- Nessun backend, nessuna auth, nessun database: le domande stanno in `src/data/questions.json`.
+- Nessun backend, nessuna auth, nessun database: le domande stanno in `src/data/<argomento>.json`.
 - Lingua: italiano. Traduzione in inglese prevista in futuro, non ancora decisa.
 - Undecided: modalità simulazione con tempo limite o sequenza di domande, non scelta.
 
 ## Evidence on Hand
 
-- 36 domande in `src/data/questions.json` (6 argomenti × 3 livelli × 2).
+- 180 domande in `src/data/<argomento>.json` (6 argomenti × 3 livelli × 10).
 - Ogni domanda ha fonti (MDN, RFC, PostgreSQL docs, OWASP, Wikipedia). Le fonti non sono ancora state verificate una per una: va fatto prima di pubblicare.
 
 ## Product Principles

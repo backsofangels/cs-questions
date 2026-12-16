@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sd-1-1",
+    "topic": "system-design",
+    "level": 1,
+    "question": "Qual è lo scopo di una cache?",
+    "options": [
+      "Persistere i dati in modo permanente",
+      "Conservare copie veloci dei dati per ridurre latenza e carico",
+      "Sostituire il database",
+      "Cifrare le richieste"
+    ],
+    "answer": 1,
+    "explanation": "La cache tiene in memoria veloce i dati letti spesso. Va gestita con attenzione all'invalidazione.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cache_(computing)"
+    ]
+  },
+  {
+    "id": "sd-1-2",
+    "topic": "system-design",
+    "level": 1,
+    "question": "A cosa serve un load balancer?",
+    "options": [
+      "A distribuire le richieste tra più istanze",
+      "A compilare il codice",
+      "A gestire le migrazioni del database",
+      "A generare certificati TLS"
+    ],
+    "answer": 0,
+    "explanation": "Il load balancer distribuisce il traffico tra le repliche di un servizio, aumentando scalabilità e disponibilità.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Load_balancing_(computing)"
+    ]
+  },
+  {
+    "id": "sd-2-1",
+    "topic": "system-design",
+    "level": 2,
+    "question": "Cosa garantisce una message queue (es. RabbitMQ, Kafka) rispetto a una chiamata sincrona?",
+    "options": [
+      "Disaccoppiamento e buffering asincrono",
+      "Consistenza forte immediata",
+      "Nessuna latenza",
+      "Ordinamento globale di tutti i messaggi in ogni caso"
+    ],
+    "answer": 0,
+    "explanation": "Produttore e consumatore non devono essere attivi nello stesso momento e il carico viene assorbito dalla coda.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Message_queue"
+    ]
+  },
+  {
+    "id": "sd-2-2",
+    "topic": "system-design",
+    "level": 2,
+    "question": "Cosa significa rate limiting?",
+    "options": [
+      "Limitare il numero di richieste in un intervallo di tempo",
+      "Limitare la quantità di RAM usata",
+      "Ridurre la dimensione dei log",
+      "Limitare il numero di thread"
+    ],
+    "answer": 0,
+    "explanation": "Il rate limiting protegge il servizio da abusi e sovraccarichi, rifiutando o ritardando le richieste oltre una soglia.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rate_limiting"
+    ]
+  },
+  {
+    "id": "sd-3-1",
+    "topic": "system-design",
+    "level": 3,
+    "question": "Nel teorema CAP, in presenza di una partizione di rete, un sistema deve scegliere tra:",
+    "options": [
+      "Latenza e throughput",
+      "Consistenza e disponibilità",
+      "Sicurezza e performance",
+      "Scalabilità e costo"
+    ],
+    "answer": 1,
+    "explanation": "Durante una partizione un sistema può restare consistente rifiutando alcune richieste, oppure rimanere disponibile rispondendo con dati potenzialmente non aggiornati.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/CAP_theorem"
+    ]
+  },
+  {
+    "id": "sd-3-2",
+    "topic": "system-design",
+    "level": 3,
+    "question": "Cosa significa consistenza eventuale?",
+    "options": [
+      "Le repliche convergono allo stesso valore, senza nuove scritture, dopo un tempo finito",
+      "Ogni lettura vede sempre l'ultima scrittura",
+      "Le transazioni sono atomiche",
+      "Non esistono repliche"
+    ],
+    "answer": 0,
+    "explanation": "Nel modello eventuale le letture possono essere temporaneamente stale, ma le repliche finiscono per convergere.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eventual_consistency"
+    ]
+  },
+  {"id":"sd-1-3","topic":"system-design","level":1,"question":"Cos'è la scalabilità verticale?","options":["Aumentare le risorse di una singola macchina","Aggiungere altre macchine","Ridurre i dati","Cambiare linguaggio"],"answer":0,"explanation":"Più CPU e RAM sulla stessa macchina: semplice, ma con un limite fisico e un single point of failure.","sources":["https://en.wikipedia.org/wiki/Scalability"]},
+  {"id":"sd-1-4","topic":"system-design","level":1,"question":"Cos'è la scalabilità orizzontale?","options":["Aggiungere più macchine che condividono il carico","Potenziare la CPU di una macchina","Aumentare la RAM di un solo server","Ridurre il numero di utenti"],"answer":0,"explanation":"Il carico si distribuisce su più nodi, di solito con un load balancer davanti.","sources":["https://en.wikipedia.org/wiki/Scalability"]},
+  {"id":"sd-1-5","topic":"system-design","level":1,"question":"Cos'è un CDN?","options":["Una rete di server distribuiti che servono contenuti vicino all'utente","Un database","Un linguaggio di programmazione","Un firewall"],"answer":0,"explanation":"Il CDN riduce la latenza servendo file statici dal nodo geograficamente più vicino.","sources":["https://en.wikipedia.org/wiki/Content_delivery_network"]},
+  {"id":"sd-1-6","topic":"system-design","level":1,"question":"Cos'è un'API REST?","options":["Un'interfaccia HTTP che espone risorse con metodi standard","Un protocollo di rete","Un database relazionale","Un sistema operativo"],"answer":0,"explanation":"REST usa URL per le risorse e i metodi HTTP (GET, POST, PUT, DELETE) per le operazioni.","sources":["https://developer.mozilla.org/en-US/docs/Glossary/REST"]},
+  {"id":"sd-1-7","topic":"system-design","level":1,"question":"Cos'è la replica di un database?","options":["Copie dei dati su più nodi per disponibilità e letture","Un database cifrato","Un database solo in RAM","Un database senza schema"],"answer":0,"explanation":"Le repliche migliorano disponibilità e capacità di lettura, ma introducono questioni di consistenza.","sources":["https://en.wikipedia.org/wiki/Replication_(computing)"]},
+  {"id":"sd-1-8","topic":"system-design","level":1,"question":"Cosa è il monitoring di un sistema?","options":["La raccolta continua di metriche e log per osservarne il comportamento","Un test unitario","Una migrazione del database","Un backup"],"answer":0,"explanation":"Senza metriche non si sa se il sistema è sano; latenza, errori e saturazione sono i segnali base.","sources":["https://sre.google/sre-book/monitoring-distributed-systems/"]},
+  {"id":"sd-1-9","topic":"system-design","level":1,"question":"Cos'è un single point of failure?","options":["Un componente la cui rottura ferma tutto il sistema","Un punto di accesso fisico","Un tipo di cache","Un errore di sintassi"],"answer":0,"explanation":"Ridondanza su ogni componente critico elimina i single point of failure.","sources":["https://en.wikipedia.org/wiki/Single_point_of_failure"]},
+  {"id":"sd-1-10","topic":"system-design","level":1,"question":"Cos'è la latenza?","options":["Il tempo tra una richiesta e la sua risposta","La quantità di dati trasferiti","Il numero di utenti attivi","La dimensione del database"],"answer":0,"explanation":"La latenza si misura spesso in percentili (p95, p99), perché la media nasconde le code lunghe.","sources":["https://en.wikipedia.org/wiki/Latency_(engineering)"]},
+  {"id":"sd-2-3","topic":"system-design","level":2,"question":"Cosa è il pattern cache-aside?","options":["L'app legge dalla cache e, se manca, dal database, poi popola la cache","La cache scrive sempre sul database","Una cache senza TTL","Un load balancer"],"answer":0,"explanation":"È l'app a gestire la cache: in caso di miss carica il dato e lo salva per le richieste successive.","sources":["https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"]},
+  {"id":"sd-2-4","topic":"system-design","level":2,"question":"Cosa significa sharding per chiave?","options":["Distribuire i record sui nodi in base a una chiave di partizione","Duplicare tutti i dati","Cifrare la chiave","Eliminare gli indici"],"answer":0,"explanation":"Una funzione della chiave decide il nodo; una chiave di partizione mal scelta crea hot spot.","sources":["https://en.wikipedia.org/wiki/Shard_(database_architecture)"]},
+  {"id":"sd-2-5","topic":"system-design","level":2,"question":"Cos'è l'idempotenza di un'API?","options":["Ripetere la stessa richiesta produce lo stesso effetto","Ogni richiesta modifica lo stato","La risposta è sempre 200","La richiesta non si può ripetere"],"answer":0,"explanation":"È fondamentale per i retry: PUT e DELETE sono idempotenti, POST di norma no.","sources":["https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"]},
+  {"id":"sd-2-6","topic":"system-design","level":2,"question":"Cosa fa un circuit breaker?","options":["Interrompe le chiamate a un servizio che fallisce ripetutamente","È un interruttore hardware","È un firewall","È un tipo di DNS"],"answer":0,"explanation":"Dopo troppi errori il breaker si apre e risponde subito con errore, dando tempo al servizio di riprendersi.","sources":["https://martinfowler.com/bliki/CircuitBreaker.html"]},
+  {"id":"sd-2-7","topic":"system-design","level":2,"question":"Cos'è il backpressure?","options":["Il meccanismo con cui un consumatore chiede al produttore di rallentare","La pressione fisica sui server","Un errore di rete","Un protocollo di cifratura"],"answer":0,"explanation":"Senza backpressure una coda cresce senza limiti e la memoria esaurisce.","sources":["https://en.wikipedia.org/wiki/Backpressure"]},
+  {"id":"sd-2-8","topic":"system-design","level":2,"question":"Cos'è un job asincrono?","options":["Un lavoro eseguito fuori dal ciclo richiesta-risposta","Un job che fallisce sempre","Un job sincrono","Un test automatico"],"answer":0,"explanation":"Il client riceve subito una conferma e il lavoro (email, report, elaborazione) viene svolto dopo, da un worker.","sources":["https://en.wikipedia.org/wiki/Asynchronous_I/O"]},
+  {"id":"sd-2-9","topic":"system-design","level":2,"question":"Cos'è la denormalizzazione in system design?","options":["Duplicare dati per ridurre join e letture costose","Eliminare ogni chiave","Cancellare i log","Usare solo file"],"answer":0,"explanation":"Si duplicano dati per letture veloci, accettando di aggiornarli in più punti quando cambiano.","sources":["https://en.wikipedia.org/wiki/Denormalization"]},
+  {"id":"sd-2-10","topic":"system-design","level":2,"question":"Cosa significa rate limiting con token bucket?","options":["Un bucket riempito a velocità costante, ogni richiesta consuma un token","Una coda FIFO senza limiti","Un limite sulla RAM","Un limite sul numero di thread"],"answer":0,"explanation":"Il token bucket permette piccoli picchi fino alla capacità del bucket, mantenendo una velocità media fissa.","sources":["https://en.wikipedia.org/wiki/Token_bucket"]},
+  {"id":"sd-3-3","topic":"system-design","level":3,"question":"Cosa garantisce un quorum con R + W > N in una replica?","options":["Che una lettura veda l'ultima scrittura confermata","Un limite di utenti","Una cache","Un algoritmo di hash"],"answer":0,"explanation":"Lettura e scrittura si sovrappongono almeno su una replica, quindi la lettura contiene l'ultimo valore scritto.","sources":["https://en.wikipedia.org/wiki/Quorum_(distributed_computing)"]},
+  {"id":"sd-3-4","topic":"system-design","level":3,"question":"Cosa minimizza il consistent hashing?","options":["Il numero di chiavi da spostare quando cambiano i nodi","La cifratura delle chiavi","Il tempo di ordinamento","La dimensione dei log"],"answer":0,"explanation":"Aggiungendo o togliendo un nodo si sposta solo una frazione delle chiavi, non tutte come con hash mod N.","sources":["https://en.wikipedia.org/wiki/Consistent_hashing"]},
+  {"id":"sd-3-5","topic":"system-design","level":3,"question":"Cos'è un saga pattern?","options":["Una sequenza di transazioni locali con compensazioni in caso di errore","Un database a oggetti","Un protocollo di rete","Un framework per la UI"],"answer":0,"explanation":"Non c'è un commit atomico globale: ogni passo ha una compensazione che annulla gli effetti dei passi già riusciti.","sources":["https://microservices.io/patterns/data/saga.html"]},
+  {"id":"sd-3-6","topic":"system-design","level":3,"question":"Cos'è il two-phase commit?","options":["Un protocollo di commit atomico tra più nodi, con fase di prepare e fase di commit","Un doppio backup","Un deploy in due fasi","Una cache a due livelli"],"answer":0,"explanation":"Il coordinatore chiede a tutti di preparare; se tutti rispondono sì invia il commit. Se un nodo sparisce a metà, i partecipanti restano bloccati.","sources":["https://en.wikipedia.org/wiki/Two-phase_commit_protocol"]},
+  {"id":"sd-3-7","topic":"system-design","level":3,"question":"Cos'è l'event sourcing?","options":["Salvare la sequenza di eventi come fonte di verità dello stato","Eliminare gli eventi dopo la lettura","Usare solo timer","Salvare solo lo stato finale"],"answer":0,"explanation":"Lo stato corrente si ricostruisce riproducendo gli eventi; si ottiene una traccia completa dei cambiamenti.","sources":["https://martinfowler.com/eaaDev/EventSourcing.html"]},
+  {"id":"sd-3-8","topic":"system-design","level":3,"question":"Cos'è lo split-brain in un cluster?","options":["Due parti del cluster si credono entrambe leader","Un server con due CPU","Un doppio backup","Un errore di DNS"],"answer":0,"explanation":"Dopo una partizione di rete entrambe le parti accettano scritture; servono quorum o fencing per evitarlo.","sources":["https://en.wikipedia.org/wiki/Split-brain_(computing)"]},
+  {"id":"sd-3-9","topic":"system-design","level":3,"question":"Cos'è il problema del thundering herd?","options":["Molti client riprovano insieme e sovraccaricano il servizio","Un attacco DNS","Un crash di rete","Un singolo cache miss"],"answer":0,"explanation":"Si mitiga con jitter nei retry, backoff esponenziale e request coalescing sulla cache.","sources":["https://en.wikipedia.org/wiki/Thundering_herd_problem"]},
+  {"id":"sd-3-10","topic":"system-design","level":3,"question":"Cosa significa at-least-once delivery?","options":["Un messaggio può arrivare più volte, quindi il consumatore deve essere idempotente","Un messaggio arriva esattamente una volta","Un messaggio può andare perso","Non c'è alcuna garanzia"],"answer":0,"explanation":"Il producer ritenta finché non riceve conferma: i duplicati sono possibili, la perdita no.","sources":["https://en.wikipedia.org/wiki/Message_delivery_semantics"]}
+]

@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import questionsData from './data/questions.json'
 import { pickQuestion } from './quiz'
 import type { Level, Question, Topic } from './types'
 
-const questions = questionsData as Question[]
+// un file per argomento in src/data
+const questions = Object.values(
+  import.meta.glob<Question[]>('./data/*.json', { eager: true, import: 'default' }),
+).flat()
 
 const TOPICS: Record<Topic, string> = {
   algoritmi: 'Algoritmi e strutture dati',
@@ -26,9 +28,12 @@ export default function App() {
   const [current, setCurrent] = useState<Question | undefined>()
   const [selected, setSelected] = useState<number | null>(null)
   const [score, setScore] = useState({ ok: 0, total: 0 })
+  const [seen, setSeen] = useState<string[]>([])
 
   function next() {
-    setCurrent(pickQuestion(questions, topic, level, current?.id))
+    const q = pickQuestion(questions, topic, level, seen)
+    setCurrent(q)
+    if (q) setSeen([...seen, q.id])
     setSelected(null)
   }
 
@@ -36,12 +41,14 @@ export default function App() {
     setTopic(value)
     setCurrent(undefined)
     setSelected(null)
+    setSeen([])
   }
 
   function changeLevel(value: Level) {
     setLevel(value)
     setCurrent(undefined)
     setSelected(null)
+    setSeen([])
   }
 
   function answer(i: number) {

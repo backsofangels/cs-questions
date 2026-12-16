@@ -1,0 +1,128 @@
+[
+  {
+    "id": "db-1-1",
+    "topic": "database",
+    "level": 1,
+    "question": "Cosa significa la A in ACID?",
+    "options": [
+      "Availability",
+      "Atomicity",
+      "Asynchronicity",
+      "Authentication"
+    ],
+    "answer": 1,
+    "explanation": "ACID è l'acronimo di Atomicity, Consistency, Isolation, Durability. Atomicità: una transazione viene eseguita tutta o per niente.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/ACID"
+    ]
+  },
+  {
+    "id": "db-1-2",
+    "topic": "database",
+    "level": 1,
+    "question": "Quale clausola SQL filtra i gruppi dopo un GROUP BY?",
+    "options": [
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "LIMIT"
+    ],
+    "answer": 1,
+    "explanation": "WHERE filtra le righe prima dell'aggregazione, HAVING filtra i gruppi dopo.",
+    "sources": [
+      "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    ]
+  },
+  {
+    "id": "db-2-1",
+    "topic": "database",
+    "level": 2,
+    "question": "Perché un indice B-tree accelera una query con WHERE colonna = valore?",
+    "options": [
+      "Riduce la dimensione della tabella",
+      "Evita il full table scan con una ricerca logaritmica",
+      "Rende le scritture più veloci",
+      "Elimina la necessità delle transazioni"
+    ],
+    "answer": 1,
+    "explanation": "Il B-tree è un albero bilanciato ordinato: la ricerca di una chiave costa O(log n) invece di scandire tutte le righe. Il prezzo è un costo extra in scrittura.",
+    "sources": [
+      "https://www.postgresql.org/docs/current/indexes-types.html"
+    ]
+  },
+  {
+    "id": "db-2-2",
+    "topic": "database",
+    "level": 2,
+    "question": "Quale forma normale elimina le dipendenze transitive?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "Nessuna"
+    ],
+    "answer": 2,
+    "explanation": "La 3NF richiede che gli attributi non chiave dipendano solo dalla chiave, non da altri attributi non chiave.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Third_normal_form"
+    ]
+  },
+  {
+    "id": "db-3-1",
+    "topic": "database",
+    "level": 3,
+    "question": "Cosa fa SELECT ... FOR UPDATE in PostgreSQL?",
+    "options": [
+      "Crea un indice sulla tabella",
+      "Blocca le righe lette fino alla fine della transazione",
+      "Copia la tabella in una snapshot",
+      "Disabilita i trigger"
+    ],
+    "answer": 1,
+    "explanation": "Le righe selezionate vengono bloccate per scrittura (row-level lock) fino a commit o rollback, utile per evitare lost update.",
+    "sources": [
+      "https://www.postgresql.org/docs/current/explicit-locking.html"
+    ]
+  },
+  {
+    "id": "db-3-2",
+    "topic": "database",
+    "level": 3,
+    "question": "Cosa permette MVCC in PostgreSQL?",
+    "options": [
+      "Le letture bloccano le scritture",
+      "Le letture non bloccano le scritture grazie alle versioni delle righe",
+      "Le scritture sono serializzate globalmente",
+      "Le letture vedono sempre dati non committati"
+    ],
+    "answer": 1,
+    "explanation": "Con MVCC ogni transazione legge uno snapshot coerente: letture e scritture concorrenti non si bloccano a vicenda.",
+    "sources": [
+      "https://www.postgresql.org/docs/current/mvcc-intro.html"
+    ]
+  },
+  {"id":"db-1-3","topic":"database","level":1,"question":"Cos'è una chiave primaria?","options":["Un indice che ammette duplicati","Un identificatore univoco e non nullo di ogni riga","Una foreign key","Un trigger"],"answer":1,"explanation":"La chiave primaria identifica in modo univoco ogni riga della tabella e non può essere NULL.","sources":["https://en.wikipedia.org/wiki/Primary_key"]},
+  {"id":"db-1-4","topic":"database","level":1,"question":"Cosa fa una foreign key?","options":["Cifra una colonna","Vincola i valori a esistere nella chiave di un'altra tabella","Crea un indice automatico","Elimina i duplicati"],"answer":1,"explanation":"La foreign key garantisce l'integrità referenziale tra due tabelle.","sources":["https://en.wikipedia.org/wiki/Foreign_key"]},
+  {"id":"db-1-5","topic":"database","level":1,"question":"Quale comando SQL aggiunge nuove righe?","options":["SELECT","INSERT","UPDATE","ALTER"],"answer":1,"explanation":"INSERT inserisce nuove righe; UPDATE modifica quelle esistenti, ALTER cambia la struttura.","sources":["https://www.postgresql.org/docs/current/dml-insert.html"]},
+  {"id":"db-1-6","topic":"database","level":1,"question":"Cosa restituisce SELECT COUNT(*) FROM tabella?","options":["Il numero di colonne","Il numero di righe","La dimensione in byte","Il nome della tabella"],"answer":1,"explanation":"COUNT(*) conta le righe del risultato, NULL inclusi.","sources":["https://www.postgresql.org/docs/current/functions-aggregate.html"]},
+  {"id":"db-1-7","topic":"database","level":1,"question":"Cosa filtra la clausola WHERE?","options":["I gruppi dopo l'aggregazione","Le righe, prima dell'aggregazione","Le colonne del risultato","L'ordine delle righe"],"answer":1,"explanation":"WHERE agisce sulle singole righe; per filtrare i gruppi si usa HAVING.","sources":["https://www.postgresql.org/docs/current/queries-table-expressions.html"]},
+  {"id":"db-1-8","topic":"database","level":1,"question":"Quale risultato restituisce un INNER JOIN?","options":["Le righe con corrispondenza in entrambe le tabelle","Tutte le righe della tabella di sinistra","Un prodotto cartesiano","Le righe duplicate"],"answer":0,"explanation":"INNER JOIN mantiene solo le coppie di righe che soddisfano la condizione di join.","sources":["https://www.postgresql.org/docs/current/tutorial-join.html"]},
+  {"id":"db-1-9","topic":"database","level":1,"question":"Cosa significa NULL in SQL?","options":["Il valore zero","Assenza di valore o valore sconosciuto","Una stringa vuota","Un errore di query"],"answer":1,"explanation":"NULL non è zero né stringa vuota: un confronto con NULL dà NULL, non vero o falso.","sources":["https://en.wikipedia.org/wiki/Null_(SQL)"]},
+  {"id":"db-1-10","topic":"database","level":1,"question":"Cosa fa ORDER BY?","options":["Raggruppa le righe","Ordina il risultato","Elimina i duplicati","Limita il numero di righe"],"answer":1,"explanation":"ORDER BY ordina il risultato per una o più colonne, in modo crescente (ASC) o decrescente (DESC).","sources":["https://www.postgresql.org/docs/current/queries-order.html"]},
+  {"id":"db-2-3","topic":"database","level":2,"question":"Cosa restituisce un LEFT OUTER JOIN?","options":["Solo le righe con corrispondenza","Tutte le righe della tabella sinistra, con NULL dove manca la corrispondenza a destra","Tutte le righe di entrambe le tabelle","Un prodotto cartesiano"],"answer":1,"explanation":"Le righe di sinistra senza match ricevono NULL per le colonne della tabella di destra.","sources":["https://www.postgresql.org/docs/current/tutorial-join.html"]},
+  {"id":"db-2-4","topic":"database","level":2,"question":"Cosa garantisce un vincolo UNIQUE?","options":["Un ordinamento delle righe","L'assenza di duplicati sulla colonna o combinazione di colonne","La cifratura dei dati","La creazione di una foreign key"],"answer":1,"explanation":"In PostgreSQL più valori NULL sono ammessi in una colonna UNIQUE, perché NULL non è uguale a NULL.","sources":["https://www.postgresql.org/docs/current/ddl-constraints.html"]},
+  {"id":"db-2-5","topic":"database","level":2,"question":"Cosa mostra EXPLAIN in PostgreSQL?","options":["I dati della tabella","Il piano di esecuzione previsto della query","Un backup della query","I log di errore"],"answer":1,"explanation":"EXPLAIN mostra come il planner intende eseguire la query; EXPLAIN ANALYZE la esegue e aggiunge i tempi reali.","sources":["https://www.postgresql.org/docs/current/sql-explain.html"]},
+  {"id":"db-2-6","topic":"database","level":2,"question":"Cosa indica la denormalizzazione?","options":["Rimuovere ridondanza dallo schema","Introdurre ridondanza intenzionale per velocizzare le letture","Eliminare le foreign key","Usare solo database NoSQL"],"answer":1,"explanation":"Si accetta ridondanza per evitare join costosi, pagando con più complessità nelle scritture.","sources":["https://en.wikipedia.org/wiki/Denormalization"]},
+  {"id":"db-2-7","topic":"database","level":2,"question":"Cos'è una VIEW?","options":["Una tabella fisica sempre materializzata","Una query salvata che si comporta come una tabella virtuale","Un indice","Un trigger"],"answer":1,"explanation":"Una view non memorizza dati propri: ogni interrogazione esegue la query sottostante (salvo materialized view).","sources":["https://www.postgresql.org/docs/current/sql-createview.html"]},
+  {"id":"db-2-8","topic":"database","level":2,"question":"Cosa è una transazione READ ONLY?","options":["Una transazione che non può modificare dati","Una transazione che non può leggere dati","Una transazione senza COMMIT","Una transazione che genera deadlock"],"answer":0,"explanation":"In modalità READ ONLY ogni tentativo di scrittura viene rifiutato dal database.","sources":["https://www.postgresql.org/docs/current/sql-set-transaction.html"]},
+  {"id":"db-2-9","topic":"database","level":2,"question":"Cos'è un trigger?","options":["Una funzione eseguita automaticamente su eventi come INSERT o UPDATE","Un comando SELECT","Un tipo di indice","Un backup"],"answer":0,"explanation":"I trigger reagiscono a eventi sulla tabella e possono validare o modificare i dati.","sources":["https://www.postgresql.org/docs/current/sql-createtrigger.html"]},
+  {"id":"db-2-10","topic":"database","level":2,"question":"Un indice composto su (a, b) è utile principalmente per quali filtri?","options":["Solo per filtri su b","Per filtri su a e su a con b, meno efficiente per solo b","Per nessun filtro","Solo per ordinare per b"],"answer":1,"explanation":"Un indice composto rispetta l'ordine delle colonne: la prima è quella che sfrutta meglio la ricerca.","sources":["https://www.postgresql.org/docs/current/indexes-multicolumn.html"]},
+  {"id":"db-3-3","topic":"database","level":3,"question":"Cos'è il write-ahead log (WAL)?","options":["Un log di applicazione","Un registro delle modifiche scritto prima dei dati, per recupero dopo un crash","Una cache in memoria","Una replica"],"answer":1,"explanation":"Scrivendo prima il log, il database può rifare le modifiche dopo un crash mantenendo la durabilità.","sources":["https://www.postgresql.org/docs/current/wal-intro.html"]},
+  {"id":"db-3-4","topic":"database","level":3,"question":"Cos'è un deadlock tra transazioni?","options":["Due transazioni si bloccano a vicenda in attesa dei rispettivi lock","Un crash del server","Una query lenta","Un indice corrotto"],"answer":0,"explanation":"Il database rileva il ciclo di attesa e interrompe una delle transazioni coinvolte.","sources":["https://www.postgresql.org/docs/current/explicit-locking.html"]},
+  {"id":"db-3-5","topic":"database","level":3,"question":"Quale garanzia offre il livello SERIALIZABLE?","options":["Solo la prevenzione dei dirty read","Un esito equivalente a un'esecuzione seriale delle transazioni","Solo la prevenzione dei lost update","Nessuna garanzia"],"answer":1,"explanation":"SERIALIZABLE impedisce anomalie come write skew, al prezzo di possibili errori di serializzazione da ritentare.","sources":["https://www.postgresql.org/docs/current/transaction-iso.html"]},
+  {"id":"db-3-6","topic":"database","level":3,"question":"Cos'è lo sharding?","options":["Partizionare orizzontalmente i dati su più nodi","La compressione dei dati","Una copia di sicurezza","Un tipo di indice"],"answer":0,"explanation":"Ogni shard contiene un sottoinsieme delle righe, scelto con una chiave di partizione.","sources":["https://en.wikipedia.org/wiki/Shard_(database_architecture)"]},
+  {"id":"db-3-7","topic":"database","level":3,"question":"Cosa significa la replica sincrona?","options":["Il commit attende la conferma delle repliche","Le repliche sono sempre offline","Non ha costo in scrittura","Replica solo il log delle query"],"answer":0,"explanation":"Con replica sincrona la latenza di scrittura cresce, ma non si perdono commit confermati al client.","sources":["https://www.postgresql.org/docs/current/warm-standby.html"]},
+  {"id":"db-3-8","topic":"database","level":3,"question":"Cos'è il partition pruning?","options":["Eliminare righe duplicate","Saltare le partizioni che non possono contenere righe rilevanti per la query","Compattare le tabelle","Cancellare gli indici"],"answer":1,"explanation":"Con le partizioni il planner legge solo quelle compatibili con i filtri della query.","sources":["https://www.postgresql.org/docs/current/ddl-partitioning.html"]},
+  {"id":"db-3-9","topic":"database","level":3,"question":"Cosa causa il problema N+1 in un ORM?","options":["Una query per il record principale e una per ciascun record correlato","Troppi indici","Un join cartesiano","Una transazione troppo lunga"],"answer":0,"explanation":"Caricare N record correlati con una query ciascuno fa N+1 query, invece di una sola con join o batch.","sources":["https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping"]},
+  {"id":"db-3-10","topic":"database","level":3,"question":"A cosa serve WITH RECURSIVE in SQL?","options":["A iterare su dati gerarchici o a grafo","A calcolare una media","A creare un trigger","A costruire un indice hash"],"answer":0,"explanation":"La CTE ricorsiva ripete una query finché non produce nuove righe, utile per alberi e gerarchie.","sources":["https://www.postgresql.org/docs/current/queries-with.html"]}
+]

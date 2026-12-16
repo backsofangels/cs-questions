@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sic-1-1",
+    "topic": "sicurezza",
+    "level": 1,
+    "question": "Perché non si devono salvare le password in chiaro?",
+    "options": [
+      "Occupano troppo spazio",
+      "Chiunque acceda al database le legge direttamente",
+      "Rallentano il login",
+      "Non sono cifrabili"
+    ],
+    "answer": 1,
+    "explanation": "Una fuga del database rivela tutte le password. Si salva solo un hash lento con salt.",
+    "sources": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "sic-1-2",
+    "topic": "sicurezza",
+    "level": 1,
+    "question": "Cosa significa XSS?",
+    "options": [
+      "Cross-Site Scripting",
+      "Cross-Server Synchronization",
+      "Extended Secure Socket",
+      "Cross-Stack Signing"
+    ],
+    "answer": 0,
+    "explanation": "Cross-Site Scripting: l'attaccante inietta script eseguiti nel browser della vittima.",
+    "sources": [
+      "https://owasp.org/www-community/attacks/xss/"
+    ]
+  },
+  {
+    "id": "sic-2-1",
+    "topic": "sicurezza",
+    "level": 2,
+    "question": "Come si previene la SQL injection?",
+    "options": [
+      "Concatenando l'input nella stringa della query",
+      "Usando query parametrizzate o prepared statement",
+      "Disabilitando HTTPS",
+      "Usando MD5 sull'input"
+    ],
+    "answer": 1,
+    "explanation": "Con i parametri il driver separa codice SQL e dati, quindi l'input non può alterare la query.",
+    "sources": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "sic-2-2",
+    "topic": "sicurezza",
+    "level": 2,
+    "question": "Un JWT firmato con HS256 cosa garantisce?",
+    "options": [
+      "La cifratura del payload",
+      "Integrità e autenticità, non riservatezza del contenuto",
+      "L'anonimato dell'utente",
+      "La revoca immediata del token"
+    ],
+    "answer": 1,
+    "explanation": "La firma verifica che il token non sia stato alterato, ma il payload è solo codificato in base64url e leggibile da chiunque.",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc7519"
+    ]
+  },
+  {
+    "id": "sic-3-1",
+    "topic": "sicurezza",
+    "level": 3,
+    "question": "Perché per le password si usano bcrypt o argon2 invece di SHA-256?",
+    "options": [
+      "Sono più veloci",
+      "Sono progettati per essere lenti e con salt, per resistere al brute force",
+      "Sono reversibili",
+      "Non richiedono salt"
+    ],
+    "answer": 1,
+    "explanation": "Funzioni come bcrypt e argon2 hanno costo configurabile (anche di memoria) e salt integrato, mentre SHA-256 è troppo veloce per la GPU cracking.",
+    "sources": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "id": "sic-3-2",
+    "topic": "sicurezza",
+    "level": 3,
+    "question": "Per una SPA senza backend, quale flusso OAuth 2.0 è raccomandato?",
+    "options": [
+      "Implicit flow (deprecato)",
+      "Authorization code con PKCE",
+      "Password grant",
+      "Client credentials"
+    ],
+    "answer": 1,
+    "explanation": "PKCE protegge il code exchange anche senza client secret, che in una SPA sarebbe esposto nel browser.",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc7636"
+    ]
+  },
+  {"id":"sic-1-3","topic":"sicurezza","level":1,"question":"Cos'è il phishing?","options":["Un tentativo di ingannare l'utente per ottenere credenziali o dati","Un attacco DoS","Un tipo di cifratura","Un antivirus"],"answer":0,"explanation":"Il phishing usa messaggi o siti falsi che imitano un servizio legittimo per rubare credenziali.","sources":["https://en.wikipedia.org/wiki/Phishing"]},
+  {"id":"sic-1-4","topic":"sicurezza","level":1,"question":"Cos'è l'autenticazione a due fattori (2FA)?","options":["Un controllo che richiede due prove indipendenti, ad esempio password e codice","Due password uguali","Due firewall in serie","Due certificati TLS"],"answer":0,"explanation":"Anche se la password viene rubata, serve un secondo fattore, come un codice o una chiave hardware.","sources":["https://en.wikipedia.org/wiki/Multi-factor_authentication"]},
+  {"id":"sic-1-5","topic":"sicurezza","level":1,"question":"Cos'è un certificato TLS?","options":["Un documento che lega una chiave pubblica a un dominio, firmato da una CA","Una password","Un token di sessione","Un firewall"],"answer":0,"explanation":"Il browser si fida del certificato perché è firmato da un'autorità di certificazione riconosciuta.","sources":["https://en.wikipedia.org/wiki/Public_key_certificate"]},
+  {"id":"sic-1-6","topic":"sicurezza","level":1,"question":"Cosa significa HTTPS?","options":["HTTP protetto da TLS","HTTP veloce","HTTP con cookie","HTTP solo in locale"],"answer":0,"explanation":"HTTPS aggiunge TLS sotto HTTP: cifratura, integrità e autenticazione del server.","sources":["https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"]},
+  {"id":"sic-1-7","topic":"sicurezza","level":1,"question":"Cos'è un attacco brute force?","options":["Provare sistematicamente molte combinazioni di credenziali","Un tipo di firewall","Un metodo di cifratura","Un protocollo di rete"],"answer":0,"explanation":"Si contrasta con password lunghe, rate limiting e blocchi temporanei dopo più tentativi falliti.","sources":["https://en.wikipedia.org/wiki/Brute-force_attack"]},
+  {"id":"sic-1-8","topic":"sicurezza","level":1,"question":"Cos'è un attacco CSRF?","options":["Far inviare dal browser della vittima una richiesta autenticata non voluta","Un tipo di DNS","Un malware","Un sistema di controllo accessi"],"answer":0,"explanation":"Il sito malevolo sfrutta i cookie già presenti nel browser; i token anti-CSRF e SameSite lo bloccano.","sources":["https://owasp.org/www-community/attacks/csrf"]},
+  {"id":"sic-1-9","topic":"sicurezza","level":1,"question":"Cosa fa un ransomware?","options":["Cifra i file della vittima e chiede un riscatto","È un tipo di browser","È un antivirus","Crea backup automatici"],"answer":0,"explanation":"Il ransomware rende inaccessibili i dati finché la vittima non paga, da qui l'importanza dei backup offline.","sources":["https://en.wikipedia.org/wiki/Ransomware"]},
+  {"id":"sic-1-10","topic":"sicurezza","level":1,"question":"Cosa raccomanda oggi OWASP per le password degli utenti?","options":["Lunghezza adeguata e controllo contro password compromesse, senza rotazioni forzate inutili","Solo numeri","Cambiarle ogni giorno","Nessun requisito"],"answer":0,"explanation":"Le linee guida moderne privilegiano lunghezza e controllo delle password note rispetto a regole di composizione e cambi frequenti.","sources":["https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"]},
+  {"id":"sic-2-3","topic":"sicurezza","level":2,"question":"Qual è la differenza tra access token e refresh token?","options":["L'access token dura poco per le API, il refresh token serve a ottenerne di nuovi","Sono identici","L'access token dura per sempre","Il refresh token serve solo a registrarsi"],"answer":0,"explanation":"Limitare la durata dell'access token riduce il danno di un furto; il refresh token va custodito con più cura.","sources":["https://www.rfc-editor.org/rfc/rfc6749"]},
+  {"id":"sic-2-4","topic":"sicurezza","level":2,"question":"Cosa dice il principio del least privilege?","options":["Concedere solo i permessi necessari a svolgere il compito","Dare accesso admin a tutti","Usare un solo utente per tutto","Disabilitare i log"],"answer":0,"explanation":"Un account compromesso con pochi permessi fa danni limitati.","sources":["https://en.wikipedia.org/wiki/Principle_of_least_privilege"]},
+  {"id":"sic-2-5","topic":"sicurezza","level":2,"question":"Cosa previene una Content Security Policy (CSP)?","options":["Il caricamento di script da origini non autorizzate, mitigando XSS","La SQL injection","Il DoS","Il phishing via email"],"answer":0,"explanation":"La CSP dice al browser quali sorgenti sono consentite; uno script iniettato da un'altra origine viene bloccato.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"]},
+  {"id":"sic-2-6","topic":"sicurezza","level":2,"question":"A cosa serve il rate limiting su un endpoint di login?","options":["A frenare il brute force limitando i tentativi","A cifrare la password","A disabilitare HTTPS","A salvare le password"],"answer":0,"explanation":"Limitare i tentativi per IP e per account rende impraticabili gli attacchi a dizionario.","sources":["https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"]},
+  {"id":"sic-2-7","topic":"sicurezza","level":2,"question":"A cosa serve un cookie con flag HttpOnly?","options":["A ridurre il furto di sessione via XSS","A velocizzare il sito","A cifrare il DNS","A tracciare l'utente"],"answer":0,"explanation":"Il cookie non è leggibile da JavaScript, quindi uno script iniettato non lo può copiare.","sources":["https://owasp.org/www-community/HttpOnly"]},
+  {"id":"sic-2-8","topic":"sicurezza","level":2,"question":"Perché la validazione dell'input va fatta anche lato server?","options":["Perché il client può essere manipolato","È solo una scelta estetica","Sostituisce la cifratura","Serve solo al frontend"],"answer":0,"explanation":"Un attaccante può inviare richieste senza passare dal frontend: il controllo lato client è solo comodità.","sources":["https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"]},
+  {"id":"sic-2-9","topic":"sicurezza","level":2,"question":"Cosa protegge TLS mentre i dati viaggiano tra client e server?","options":["Riservatezza e integrità dei dati","Solo la disponibilità del servizio","Il codice sorgente dell'app","Nulla"],"answer":0,"explanation":"TLS cifra il canale e verifica che i dati non siano alterati in transito.","sources":["https://www.rfc-editor.org/rfc/rfc8446"]},
+  {"id":"sic-2-10","topic":"sicurezza","level":2,"question":"Cos'è il clickjacking?","options":["Sovrapporre un frame invisibile per indurre click non voluti","Un tipo di malware","Un attacco DoS","Una password debole"],"answer":0,"explanation":"Si previene con l'header X-Frame-Options o la direttiva frame-ancestors della CSP.","sources":["https://owasp.org/www-community/attacks/Clickjacking"]},
+  {"id":"sic-3-3","topic":"sicurezza","level":3,"question":"Cos'è un timing side-channel?","options":["Dedurre segreti dalle differenze di tempo di esecuzione","Un attacco al DNS","Un DoS volumetrico","Un phishing"],"answer":0,"explanation":"Ad esempio un confronto di stringhe che esce al primo carattere diverso rivela il segreto byte per byte.","sources":["https://en.wikipedia.org/wiki/Timing_attack"]},
+  {"id":"sic-3-4","topic":"sicurezza","level":3,"question":"Cosa previene un replay attack in un protocollo?","options":["Nonce o timestamp univoci per ogni messaggio","Solo la password","Il firewall","Il backup"],"answer":0,"explanation":"Un messaggio già visto viene riconosciuto e scartato perché il nonce è già stato usato.","sources":["https://en.wikipedia.org/wiki/Replay_attack"]},
+  {"id":"sic-3-5","topic":"sicurezza","level":3,"question":"Cos'è HSTS?","options":["Un header che obbliga il browser a usare solo HTTPS per un dominio","Un tipo di cookie","Un server DNS","Un firewall"],"answer":0,"explanation":"Dopo la prima risposta il browser rifiuta connessioni HTTP non cifrate per il dominio, fino alla scadenza del max-age.","sources":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"]},
+  {"id":"sic-3-6","topic":"sicurezza","level":3,"question":"Cosa rende sicuro un generatore di token?","options":["Entropia crittografica (CSPRNG)","Math.random","Il timestamp","Un contatore incrementale"],"answer":0,"explanation":"Un generatore non crittografico è prevedibile; per token di sessione serve un CSPRNG come crypto.getRandomValues.","sources":["https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator"]},
+  {"id":"sic-3-7","topic":"sicurezza","level":3,"question":"Qual è la differenza tra cifratura simmetrica e asimmetrica?","options":["La simmetrica usa una chiave condivisa, l'asimmetrica una coppia pubblica e privata","Sono identiche","L'asimmetrica usa una sola chiave segreta","La simmetrica non è mai sicura"],"answer":0,"explanation":"La simmetrica è veloce ma richiede di condividere la chiave; l'asimmetrica risolve lo scambio di chiavi.","sources":["https://en.wikipedia.org/wiki/Public-key_cryptography"]},
+  {"id":"sic-3-8","topic":"sicurezza","level":3,"question":"Cos'è un HMAC?","options":["Un codice di autenticazione del messaggio basato su hash e chiave segreta","Un tipo di password","Un protocollo di routing","Un firewall"],"answer":0,"explanation":"HMAC verifica integrità e autenticità di un messaggio tra due parti che condividono una chiave.","sources":["https://en.wikipedia.org/wiki/HMAC"]},
+  {"id":"sic-3-9","topic":"sicurezza","level":3,"question":"Cos'è la defense in depth?","options":["Più livelli di controllo indipendenti","Un solo firewall molto potente","Nessuna difesa in rete","Solo password forti"],"answer":0,"explanation":"Se un livello cade, un altro limita il danno: rete, applicazione, dati e persone.","sources":["https://en.wikipedia.org/wiki/Defense_in_depth_(computing)"]},
+  {"id":"sic-3-10","topic":"sicurezza","level":3,"question":"Cos'è un SSRF?","options":["Far fare al server richieste verso destinazioni interne scelte dall'attaccante","Un attacco fisico al datacenter","Un tipo di DDoS","Un malware sul client"],"answer":0,"explanation":"Un parametro URL non validato può far leggere al server metadati cloud o servizi interni.","sources":["https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"]}
+]
