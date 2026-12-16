@@ -2,7 +2,7 @@
 
 Webapp React + TypeScript (Vite) per allenarsi a domande tecniche da colloquio. Scegli argomento e livello, ricevi una domanda random a quattro opzioni, e se sbagli vedi la spiegazione e le fonti per approfondire.
 
-Nessun backend, nessuna auth: le domande stanno in `src/data/questions.json`.
+Nessun backend, nessuna auth: le domande stanno in `src/data/<argomento>.json`, un file per argomento.
 
 ## Avvio locale
 
@@ -24,7 +24,7 @@ Importa la repo su Vercel: framework preset Vite, build command `npm run build`,
 
 ## Aggiungere domande
 
-Ogni voce in `src/data/questions.json`:
+Ogni voce nel file dell'argomento (`src/data/<argomento>.json`):
 
 ```json
 {

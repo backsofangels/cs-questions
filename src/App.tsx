@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import questionsData from './data/questions.json'
 import { pickQuestion } from './quiz'
 import type { Level, Question, Topic } from './types'
 
-const questions = questionsData as Question[]
+// un file per argomento in src/data
+const questions = Object.values(
+  import.meta.glob<Question[]>('./data/*.json', { eager: true, import: 'default' }),
+).flat()
 
 const TOPICS: Record<Topic, string> = {
   algoritmi: 'Algoritmi e strutture dati',
@@ -12,6 +14,7 @@ const TOPICS: Record<Topic, string> = {
   'sistemi-operativi': 'Sistemi operativi',
   sicurezza: 'Sicurezza',
   'system-design': 'System design',
+  devops: 'DevOps e cloud',
 }
 
 const LEVELS: Record<Level, string> = {
@@ -25,10 +28,12 @@ export default function App() {
   const [level, setLevel] = useState<Level>(1)
   const [current, setCurrent] = useState<Question | undefined>()
   const [selected, setSelected] = useState<number | null>(null)
-  const [score, setScore] = useState({ ok: 0, total: 0 })
+  const [seen, setSeen] = useState<string[]>([])
 
   function next() {
-    setCurrent(pickQuestion(questions, topic, level, current?.id))
+    const q = pickQuestion(questions, topic, level, seen)
+    setCurrent(q)
+    if (q) setSeen([...seen, q.id])
     setSelected(null)
   }
 
@@ -36,21 +41,19 @@ export default function App() {
     setTopic(value)
     setCurrent(undefined)
     setSelected(null)
+    setSeen([])
   }
 
   function changeLevel(value: Level) {
     setLevel(value)
     setCurrent(undefined)
     setSelected(null)
+    setSeen([])
   }
 
   function answer(i: number) {
     if (!current || selected !== null) return
     setSelected(i)
-    setScore((s) => ({
-      ok: s.ok + (i === current.answer ? 1 : 0),
-      total: s.total + 1,
-    }))
   }
 
   const answered = selected !== null
@@ -146,10 +149,6 @@ export default function App() {
           )}
         </section>
       )}
-
-      <p className="score">
-        Punteggio: {score.ok} / {score.total}
-      </p>
     </main>
   )
 }
