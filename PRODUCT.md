@@ -37,7 +37,7 @@ Uso breve e ripetuto, da browser, sia su desktop sia su smartphone. Nessun ambie
 
 ## Evidence on Hand
 
-- 840 domande in `src/data/<argomento>.json` (7 argomenti × 3 livelli × 40).
+- 1050 domande in `src/data/<argomento>.json` (7 argomenti × 3 livelli × 50).
 - Ogni domanda ha fonti (MDN, RFC, PostgreSQL docs, OWASP, Wikipedia). Le fonti non sono ancora state verificate una per una: va fatto prima di pubblicare.
 
 ## Product Principles
