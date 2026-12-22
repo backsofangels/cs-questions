@@ -78,12 +78,13 @@ describe('dati delle domande', () => {
   })
 
   // la lunghezza non deve rivelare la risposta (a caso sarebbe il 25%)
-  it('Senior: la risposta corretta è raramente la più lunga', () => {
-    const senior = data.filter((q) => q.level === 3)
-    const longest = senior.filter((q) =>
+  const cells = [...new Set(data.map((q) => `${q.topic}|${q.level}`))]
+  it.each(cells)('%s: la risposta corretta è raramente la più lunga', (cell) => {
+    const pool = data.filter((q) => `${q.topic}|${q.level}` === cell)
+    const longest = pool.filter((q) =>
       q.options.every((o, i) => i === q.answer || o.length < q.options[q.answer].length),
     )
-    expect(longest.length / senior.length).toBeLessThan(0.4)
+    expect(longest.length / pool.length).toBeLessThan(0.4)
   })
 
   it('id unici, 4 opzioni, risposta valida, fonti presenti', () => {
