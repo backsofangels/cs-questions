@@ -77,6 +77,15 @@ describe('dati delle domande', () => {
     }
   })
 
+  // la lunghezza non deve rivelare la risposta (a caso sarebbe il 25%)
+  it('Senior: la risposta corretta è raramente la più lunga', () => {
+    const senior = data.filter((q) => q.level === 3)
+    const longest = senior.filter((q) =>
+      q.options.every((o, i) => i === q.answer || o.length < q.options[q.answer].length),
+    )
+    expect(longest.length / senior.length).toBeLessThan(0.4)
+  })
+
   it('id unici, 4 opzioni, risposta valida, fonti presenti', () => {
     expect(new Set(data.map((q) => q.id)).size).toBe(data.length)
     for (const q of data) {
