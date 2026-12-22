@@ -127,21 +127,17 @@ export default function App() {
               <p className={wrong ? 'verdict ko' : 'verdict ok'}>
                 {wrong ? 'Sbagliato.' : 'Corretto!'}
               </p>
-              {wrong && (
-                <>
-                  <p className="explanation">{current.explanation}</p>
-                  <h3>Approfondisci</h3>
-                  <ul className="sources">
-                    {current.sources.map((url) => (
-                      <li key={url}>
-                        <a href={url} target="_blank" rel="noopener noreferrer">
-                          {url}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
+              <p className="explanation">{current.explanation}</p>
+              <h3>Approfondisci</h3>
+              <ul className="sources">
+                {current.sources.map((url) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <button type="button" className="primary" onClick={next}>
                 Domanda successiva
               </button>
